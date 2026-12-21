@@ -1,4 +1,6 @@
-export type TabId = 'route' | 'transport' | 'budget';
+export type TabId = 'plan' | 'map' | 'transit' | 'prep';
+
+export type RegionId = 'italy' | 'dolomites' | 'swiss';
 
 export type PaxCount = 1 | 2;
 
@@ -63,6 +65,11 @@ export interface DayTrip {
   isRoad: boolean;
 }
 
+export interface BulletItem {
+  lead: string;
+  detail?: string;
+}
+
 export interface DayPlan {
   day: number;
   date: string;
@@ -71,9 +78,9 @@ export interface DayPlan {
   isMove: boolean;
   title: string;
   transport: string;
-  morning: string;
-  afternoon: string;
-  evening: string;
+  morning: BulletItem[];
+  afternoon: BulletItem[];
+  evening: BulletItem[];
   tip: string;
   places: string[];
 }

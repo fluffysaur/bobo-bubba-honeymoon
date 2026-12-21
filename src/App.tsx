@@ -1,9 +1,12 @@
 import { useMemo, useState } from 'react';
+import { BottomNav } from './components/BottomNav';
 import { BudgetTab } from './components/BudgetTab';
 import { Header } from './components/Header';
 import { RouteTab } from './components/RouteTab';
 import { TransportTab } from './components/TransportTab';
+import { DAYS } from './data/days';
 import { computeBudgetSgd, loadChecklist, saveChecklist } from './lib/budget';
+import { getRegionTheme } from './lib/region';
 import type {
   ChecklistItem,
   DaySelection,
@@ -17,7 +20,7 @@ import type {
 } from './types/itinerary';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<TabId>('route');
+  const [activeTab, setActiveTab] = useState<TabId>('plan');
   const [pax, setPax] = useState<PaxCount>(2);
   const [selection, setSelection] = useState<DaySelection>({
     day: 1,
@@ -41,6 +44,9 @@ export default function App() {
   const [checklist, setChecklist] = useState<ChecklistItem[]>(() =>
     loadChecklist(),
   );
+
+  const currentDay = DAYS.find(d => d.day === selection.day) ?? DAYS[0];
+  const regionTheme = getRegionTheme(currentDay.stopId);
 
   const budget = useMemo(
     () =>
@@ -81,22 +87,27 @@ export default function App() {
   }
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#1C1917]">
       <Header
         activeTab={activeTab}
-        pax={pax}
-        totalSgd={budget.total}
+        accentColor={regionTheme.accent}
         onSelectTab={setActiveTab}
-        onChangePax={setPax}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-3.5 sm:py-4">
+      <main
+        className={`flex-1 w-full ${
+          activeTab === 'map'
+            ? 'lg:max-w-7xl lg:mx-auto lg:px-6 lg:py-5 pb-[60px] lg:pb-8'
+            : 'max-w-7xl mx-auto lg:px-6 lg:py-5 pb-24 lg:pb-8'
+        }`}
+      >
         {/* Keep RouteTab mounted so the Leaflet map and OSRM polylines persist across tab switches. */}
         <RouteTab
-          isActive={activeTab === 'route'}
+          activeTab={activeTab}
           selection={selection}
           swaps={swaps}
           onSelectDay={setSelection}
+          onSwitchToPlan={() => setActiveTab('plan')}
           onToggleBologna={checked =>
             setSwaps(prev => ({ ...prev, bologna: checked }))
           }
@@ -106,15 +117,16 @@ export default function App() {
           onToggleSchilthorn={handleToggleSchilthorn}
         />
 
-        {activeTab === 'transport' && (
+        {activeTab === 'transit' && (
           <TransportTab
             pax={pax}
             excursions={excursions}
+            onChangePax={setPax}
             onToggleExcursion={handleToggleExcursion}
           />
         )}
 
-        {activeTab === 'budget' && (
+        {activeTab === 'prep' && (
           <BudgetTab
             pax={pax}
             hotelTier={hotelTier}
@@ -122,6 +134,7 @@ export default function App() {
             swissPass={swissPass}
             budget={budget}
             checklist={checklist}
+            onChangePax={setPax}
             onChangeHotelTier={setHotelTier}
             onChangeDiningTier={setDiningTier}
             onChangeSwissPass={setSwissPass}
@@ -129,6 +142,12 @@ export default function App() {
           />
         )}
       </main>
-    </>
+
+      <BottomNav
+        activeTab={activeTab}
+        accentColor={regionTheme.accent}
+        onSelectTab={setActiveTab}
+      />
+    </div>
   );
 }

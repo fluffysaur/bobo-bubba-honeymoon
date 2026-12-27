@@ -1,3 +1,4 @@
+import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { DAYS } from '../data/days';
 import { STOPS } from '../data/stops';
@@ -66,6 +67,17 @@ export function DayPill({ day, isActive, onPickDay }: DayPillProps) {
           aria-label="Choose a day"
           className={`${POSITION} inset-x-3 max-w-md mx-auto rounded-[22px] bg-white border border-[#E7E1D8] p-3.5 shadow-xl anim-backdrop-in`}
         >
+          <div className="flex items-center justify-between mb-1 pl-0.5">
+            <span className="text-[15px] font-semibold text-[#1C1917]">Choose a day</span>
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={() => setIsOpen(false)}
+              className="w-11 h-11 -mr-1.5 -mt-1.5 rounded-full flex items-center justify-center text-[#57534E] active:scale-90 transition cursor-pointer"
+            >
+              <X aria-hidden="true" className="w-5 h-5" />
+            </button>
+          </div>
           <div className="flex gap-3.5 px-0.5 mb-2.5 text-xs font-medium text-[#57534E]">
             {Object.values(REGION_THEMES).map(region => (
               <span key={region.id} className="inline-flex items-center gap-1.5">
@@ -112,7 +124,7 @@ export function DayPill({ day, isActive, onPickDay }: DayPillProps) {
   }
 
   const arrowClass =
-    'h-[52px] w-[54px] text-[22px] leading-none active:scale-90 transition disabled:opacity-30 cursor-pointer disabled:cursor-default';
+    'h-[52px] w-[52px] flex items-center justify-center active:scale-90 transition disabled:opacity-30 cursor-pointer disabled:cursor-default';
 
   return (
     <div
@@ -130,7 +142,7 @@ export function DayPill({ day, isActive, onPickDay }: DayPillProps) {
         onClick={() => onPickDay(day.day - 1)}
         className={arrowClass}
       >
-        ‹
+        <ChevronLeft aria-hidden="true" className="w-5 h-5" />
       </button>
       <button
         ref={toggleRef}
@@ -139,11 +151,12 @@ export function DayPill({ day, isActive, onPickDay }: DayPillProps) {
         aria-haspopup="dialog"
         aria-expanded={false}
         onClick={() => setIsOpen(true)}
-        className="h-[52px] min-w-[132px] text-[13px] font-semibold whitespace-nowrap cursor-pointer"
+        className="h-[52px] px-4 flex items-center gap-2.5 border-x border-white/15 text-left whitespace-nowrap cursor-pointer"
       >
-        Day {day.day} · {day.date}{' '}
-        <span aria-hidden="true" className="opacity-70">
-          ▴
+        <CalendarDays aria-hidden="true" className="w-[19px] h-[19px]" />
+        <span className="min-w-[46px]">
+          <span className="block text-[13.5px] leading-tight font-semibold">Day {day.day}</span>
+          <span className="block text-[11.5px] leading-tight text-[#D6CFC5]">{day.date}</span>
         </span>
       </button>
       <button
@@ -153,7 +166,7 @@ export function DayPill({ day, isActive, onPickDay }: DayPillProps) {
         onClick={() => onPickDay(day.day + 1)}
         className={arrowClass}
       >
-        ›
+        <ChevronRight aria-hidden="true" className="w-5 h-5" />
       </button>
     </div>
   );

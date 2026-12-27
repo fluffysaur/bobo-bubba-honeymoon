@@ -1,6 +1,8 @@
+import { Clock } from 'lucide-react';
 import { TRANSPORT_LEGS } from '../data/transport';
 import { CHF_TO_SGD, computeSwissPassComparison } from '../lib/budget';
 import type { ExcursionOptions, PaxCount } from '../types/itinerary';
+import { RouteLabel, TravelIcon } from './RouteLabel';
 
 interface TransportTabProps {
   pax: PaxCount;
@@ -92,8 +94,12 @@ export function TransportTab({
       <div className="space-y-4">
         <div className="rounded-[20px] bg-[#ECF1F7] border border-[#CFDCEB] p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#3D5A80]">
-              Best Swiss Pass · {paxLabel} (Days 14–20)
+            <div className="flex flex-wrap gap-x-4 gap-y-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#3D5A80]">
+              <span>Best Swiss Pass</span>
+              <span className="fact-row font-medium">
+                <span>{paxLabel}</span>
+                <span>Days 14–20</span>
+              </span>
             </div>
             <div className="font-serif-editorial text-[26px] leading-tight text-[#1C1917] mt-1">
               {winner} saves CHF {savings} (~S$
@@ -148,9 +154,10 @@ export function TransportTab({
 
       {/* Clean Single-Column Leg-by-Leg List */}
       <div className="space-y-3">
-        <div className="flex items-baseline justify-between">
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8A817C]">
-            All Journey Legs · {paxLabel}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+          <h3 className="fact-row text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8A817C]">
+            <span>All Journey Legs</span>
+            <span>{paxLabel}</span>
           </h3>
           <span className="text-[11px] text-[#8A817C]">
             Swiss legs show Half Fare rate
@@ -163,21 +170,25 @@ export function TransportTab({
             const costLabel = formatLegCost(leg.costEur, leg.costChf, mult);
             return (
               <div
-                key={`${leg.day}-${leg.route}`}
+                key={leg.day + leg.service}
                 className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
               >
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[12px] text-[#57534E]">
                     <span className="text-[11px] font-semibold uppercase tracking-wide text-[#8A817C]">
                       {leg.day}
                     </span>
-                    <span className="text-[#D6CFC5]">·</span>
-                    <span className="text-[12px] text-[#57534E]">
-                      {leg.mode} · {leg.duration}
+                    <span className="inline-flex items-center gap-1.5">
+                      <TravelIcon mode={leg.mode} className="w-3.5 h-3.5 text-[#8A817C]" />
+                      {leg.service}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock aria-hidden="true" className="w-3.5 h-3.5 text-[#8A817C]" />
+                      {leg.duration}
                     </span>
                   </div>
                   <div className="text-[15px] font-semibold text-[#1C1917] mt-0.5">
-                    {leg.route}
+                    <RouteLabel places={leg.route} />
                   </div>
                   <div className="text-[12.5px] text-[#8A817C] mt-0.5">
                     {leg.note}

@@ -71,7 +71,7 @@ export function BottomNav({
   return (
     <nav
       aria-label="Primary navigation"
-      className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-t border-[#E7E1D8] pb-safe"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-t border-[#E7E1D8] pb-safe transform-gpu"
     >
       <div className="grid grid-cols-3 h-[60px] max-w-md mx-auto px-4">
         {MOBILE_TABS.map(tab => {

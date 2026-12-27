@@ -29,7 +29,7 @@ export default function App() {
   });
   const [swaps, setSwaps] = useState<SwapOptions>({
     bologna: false,
-    verona: true,
+    verona: false,
     schilthorn: true,
   });
   const [excursions, setExcursions] = useState<ExcursionOptions>({
@@ -38,8 +38,8 @@ export default function App() {
     jungfrau: false,
     lucerne: false,
   });
-  const [hotelTier, setHotelTier] = useState<HotelTier>('hybrid');
-  const [diningTier, setDiningTier] = useState<DiningTier>('supermarket');
+  const [hotelTier, setHotelTier] = useState<HotelTier>('hero');
+  const [diningTier, setDiningTier] = useState<DiningTier>('hybrid');
   const [swissPass, setSwissPass] = useState<SwissPassStrategy>('halffare');
   const [checklist, setChecklist] = useState<ChecklistItem[]>(() =>
     loadChecklist(),
@@ -55,9 +55,10 @@ export default function App() {
         hotelTier,
         diningTier,
         swissPass,
+        bolognaSwap: swaps.bologna,
         schilthornSwap: swaps.schilthorn,
       }),
-    [pax, hotelTier, diningTier, swissPass, swaps.schilthorn],
+    [pax, hotelTier, diningTier, swissPass, swaps.bologna, swaps.schilthorn],
   );
 
   function handleToggleSchilthorn(checked: boolean) {

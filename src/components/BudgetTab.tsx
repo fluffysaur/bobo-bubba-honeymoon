@@ -40,21 +40,21 @@ export function BudgetTab({
     budget;
   const paxLabel = pax === 1 ? '1 Adult' : '2 Adults';
 
-  const goalAmount = pax === 2 ? 10000 : 5000;
+  const goalAmount = pax === 2 ? 15000 : 7500;
   const diff = total - goalAmount;
-  const badgeColor = diff <= 1500 ? 'text-[#2E5442]' : 'text-[#9A6318]';
+  const badgeColor = diff <= 0 ? 'text-[#2E5442]' : 'text-[#9A6318]';
 
   const categories: BudgetChartCategory[] = useMemo(
     () => [
-      { label: 'Flights (Confirmed)', val: flightsSgd, color: '#8A817C' },
+      { label: 'Flights (SQ + CX)', val: flightsSgd, color: '#8A817C' },
       { label: 'Accommodation (19N)', val: hotelSgd, color: '#1C1917' },
       {
-        label: 'Rail, 6D Car & Swiss Pass',
+        label: 'Rail, Taxi, 6D Auto & Swiss Pass',
         val: transportSgd,
         color: '#3D5A80',
       },
-      { label: 'Dining & Supermarkets', val: diningSgd, color: '#B85D43' },
-      { label: 'Mountain Lifts & Sights', val: excursionsSgd, color: '#3F6F58' },
+      { label: 'Dining & Cafes', val: diningSgd, color: '#B85D43' },
+      { label: 'Lifts, Sights, Winery & Boat', val: excursionsSgd, color: '#3F6F58' },
     ],
     [flightsSgd, hotelSgd, transportSgd, diningSgd, excursionsSgd],
   );
@@ -109,12 +109,12 @@ export function BudgetTab({
               </div>
               <div className={`text-xs font-semibold mt-1.5 ${badgeColor}`}>
                 {diff <= 0
-                  ? `Under S$${goalAmount.toLocaleString()} goal!`
-                  : `+S$${diff.toLocaleString()} above S$${goalAmount.toLocaleString()} goal`}
+                  ? `S$${Math.abs(diff).toLocaleString()} buffer under S$${goalAmount.toLocaleString()} budget`
+                  : `+S$${diff.toLocaleString()} above S$${goalAmount.toLocaleString()} budget`}
               </div>
             </div>
             <div className="text-xs text-[#8A817C] text-right">
-              <div>Incl. S${flightsSgd.toLocaleString()} flights</div>
+              <div>Incl. S${flightsSgd.toLocaleString()} flights (SQ + CX)</div>
               <div>€1 = S$1.50</div>
               <div>CHF 1 = S$1.62</div>
             </div>
@@ -134,9 +134,9 @@ export function BudgetTab({
                 onChange={e => onChangeHotelTier(e.target.value as HotelTier)}
                 className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-[13px] font-medium text-[#1C1917]"
               >
-                <option value="gateway">Gateway (~S$185/N)</option>
-                <option value="hybrid">Hybrid (~S$225/N)</option>
-                <option value="boutique">Boutique (~S$320/N)</option>
+                <option value="midrange">Mid-Range (~S$215/N)</option>
+                <option value="hero">Hero Splurge (~S$247/N)</option>
+                <option value="boutique">All Boutique (~S$325/N)</option>
               </select>
             </div>
             <div>
@@ -152,9 +152,9 @@ export function BudgetTab({
                 onChange={e => onChangeDiningTier(e.target.value as DiningTier)}
                 className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-[13px] font-medium text-[#1C1917]"
               >
-                <option value="supermarket">Supermarkets + Splurges</option>
-                <option value="balanced">Balanced Cafes</option>
-                <option value="splurge">Full Restaurants</option>
+                <option value="lean">Lean Hybrid (~S$30/d)</option>
+                <option value="hybrid">Italy + Swiss Hybrid (~S$38/d)</option>
+                <option value="splurge">Full Restaurants (~S$75/d)</option>
               </select>
             </div>
             <div>

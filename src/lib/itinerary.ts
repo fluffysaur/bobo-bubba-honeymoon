@@ -25,21 +25,26 @@ export function getEffectiveDay(day: DayPlan, swaps: SwapOptions): DayPlan {
       evening: [
         { kind: 'activity', lead: 'Bolognese dinner', detail: 'Tortellini in brodo or tagliatelle al ragù, then train back' },
       ],
+      tip: 'Switch plans above to return to the Tuscany Val d’Orcia & Chianti winery tour.',
     };
   }
-  if (day.day === 12 && !swaps.verona) {
+  if (day.day === 12 && swaps.verona) {
     return {
       ...day,
-      title: 'Bolzano straight to Lake Como',
+      title: 'Bolzano to Lake Como via Verona',
       morning: [
         { kind: 'travel', mode: 'car', route: { from: 'Ortisei', to: 'Bolzano' }, duration: '45m' },
         { kind: 'activity', time: '09:00', lead: 'Drop car at Bolzano', detail: 'Return it at the station', places: ['Bolzano Railway Station'] },
-        { kind: 'travel', mode: 'train', route: { from: 'Bolzano', to: 'Varenna-Esino', via: 'Milano Centrale' }, duration: '~4h 30m', price: '€35 pp', note: 'The last stretch from Milan is 1h 04m on Trenord' },
+        { kind: 'travel', mode: 'train', route: { from: 'Bolzano', to: 'Verona Porta Nuova' }, service: 'Direct train south', duration: '1h 30m' },
       ],
       afternoon: [
-        { kind: 'activity', lead: 'Afternoon by the lake', detail: 'Extra time to relax in Varenna' },
+        { kind: 'activity', lead: '3-hour Verona stopover', detail: 'Store bags (~€6/bag), then the Arena, Piazza delle Erbe & lunch', places: ['Verona Arena, Italy', 'Piazza delle Erbe, Verona'] },
+        { kind: 'travel', mode: 'train', route: { from: 'Verona', to: 'Varenna-Esino', via: 'Milano Centrale' }, duration: '~3h', price: '€35 pp from Bolzano' },
       ],
-      tip: 'Switch plans above if you want a 3-hour lunch & Arena walk in Verona on the way.',
+      evening: [
+        { kind: 'activity', lead: 'Varenna waterfront sunset', detail: 'Check into your lakefront hotel & stroll Passeggiata degli Innamorati', places: ['Varenna, Lake Como'] },
+      ],
+      tip: 'Verona sits directly on your rail line with no detour. Switch plans above to go straight to your Lake Como lakefront hotel.',
     };
   }
   if (day.day === 19 && !swaps.schilthorn) {

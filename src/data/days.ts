@@ -281,19 +281,19 @@ export const DAYS: DayPlan[] = [
   },
   {
     day: 17, date: '27 Jul', stopId: 'lauterbrunnen', legTo: 'lauterbrunnen', isMove: true,
-    title: 'Zermatt → Lauterbrunnen (4-Night Base)',
+    title: 'Zermatt → Lauterbrunnen (3-Night Base)',
     transport: 'SBB via Visp, Spiez & Interlaken Ost (~2h 55m · CHF 36 w/ Half Fare)',
     morning: [
       { lead: 'SBB via Lötschberg Base Tunnel', detail: 'Zermatt → Visp → Spiez → Interlaken Ost → Lauterbrunnen (~2h 55m)' },
     ],
     afternoon: [
-      { lead: 'Check into waterfall-view base', detail: '4 nights in one place—no more packing' },
+      { lead: 'Check into waterfall-view base', detail: '3 nights in one place—no more packing' },
       { lead: 'Staubbach & Trümmelbach Falls', detail: 'Easy valley walk right from the village' },
     ],
     evening: [
-      { lead: 'Lauterbrunnen Coop run', detail: 'Stock up for 4 days of mountain picnics & dinners' },
+      { lead: 'Lauterbrunnen Coop run', detail: 'Stock up for 3 days of mountain picnics & dinners' },
     ],
-    tip: '4 nights in one base eliminates all remaining hotel moves before your flight home.',
+    tip: '3 nights in one base eliminates all remaining hotel moves before your flight home.',
     places: ['Staubbach Falls, Lauterbrunnen', 'Trümmelbach Falls, Lauterbrunnen'],
   },
   {
@@ -310,7 +310,7 @@ export const DAYS: DayPlan[] = [
     evening: [
       { lead: 'Quiet balcony evening', detail: 'Watch the valley walls glow at dusk' },
     ],
-    tip: 'With 4 nights here, you can pick the clearest forecast day for your big summit excursion.',
+    tip: 'With 3 nights here, you can pick the clearest forecast day for your big summit excursion.',
     places: ['Mürren, Switzerland', 'Gimmelwald, Switzerland', 'Bönigen, Lake Brienz'],
   },
   {
@@ -324,40 +324,24 @@ export const DAYS: DayPlan[] = [
       { lead: 'Descend via Mürren', detail: 'Head to Interlaken Ost for a turquoise Lake Brienz cruise' },
     ],
     evening: [
-      { lead: 'Relaxed dinner in Lauterbrunnen', detail: 'Unwind back in the valley' },
+      { lead: 'Final Swiss evening', detail: 'Relaxed dinner in Lauterbrunnen & pack for ZRH' },
     ],
     tip: 'Use the swap toggle below if you want to splurge on Jungfraujoch instead.',
     places: ['Schilthorn Piz Gloria, Switzerland', 'Jungfraujoch, Switzerland', 'Iseltwald, Lake Brienz'],
   },
   {
-    day: 20, date: '30 Jul', stopId: 'lauterbrunnen', legTo: null, isMove: false,
-    title: 'Lucerne & Lake Lucerne Day Trip',
-    transport: 'Luzern–Interlaken Express (1h 50m each way · ~CHF 34 return w/ Half Fare)',
-    morning: [
-      { lead: 'Luzern–Interlaken Express', detail: 'Panoramic ride over the Brünig Pass—zero bag packing' },
-    ],
-    afternoon: [
-      { lead: 'Chapel Bridge & Old Town', detail: 'Lion Monument, lakeside promenade, or Mt. Rigi boat' },
-    ],
-    evening: [
-      { lead: 'Return to Lauterbrunnen', detail: 'Final Swiss evening & pack for ZRH' },
-    ],
-    tip: 'You get the best of Lucerne as an effortless day trip while keeping your 4-night Lauterbrunnen base.',
-    places: ['Chapel Bridge, Lucerne', 'Lion Monument, Lucerne', 'Mount Rigi, Switzerland'],
-  },
-  {
-    day: 21, date: '31 Jul', stopId: 'zurich', legTo: 'zurich', isMove: true,
+    day: 20, date: '30 Jul', stopId: 'zurich', legTo: 'zurich', isMove: true,
     title: 'Lauterbrunnen → Zurich Airport (ZRH)',
     transport: 'SBB Lauterbrunnen → Interlaken → Bern → ZRH (2h 43m · CHF 43.50 w/ Half Fare)',
     morning: [
-      { lead: '07:31 SBB from Lauterbrunnen', detail: 'Arrives Zurich Airport 10:14 AM (~3 hrs before flight)' },
+      { lead: '08:01 SBB from Lauterbrunnen', detail: 'Arrives Zurich Airport 10:44 AM (~2h 45m before flight)' },
     ],
     afternoon: [
       { lead: 'VAT refunds & duty-free', detail: 'Swiss & EU stamps, last Swiss chocolate' },
-      { lead: '13:00 departure to Singapore', detail: 'Direct flight home' },
+      { lead: '13:30 departure to Singapore', detail: 'Direct flight home' },
     ],
     evening: [
-      { lead: 'Safe flight home!', detail: '21 days across Italy & Switzerland complete' },
+      { lead: 'Safe flight home!', detail: '20 days across Italy & Switzerland complete' },
     ],
     tip: 'Keep the SBB Mobile app handy for instant 2-tap half-fare tickets.',
     places: ['Zurich Airport, Switzerland'],

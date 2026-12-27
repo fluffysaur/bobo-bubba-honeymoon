@@ -61,7 +61,7 @@ export function RouteTab({
 
   return (
     <section className={isRouteSectionActive ? 'block' : 'hidden'}>
-      {/* Sticky Region-Tinted Header + 21-Day Slim Date Ribbon */}
+      {/* Sticky Region-Tinted Header + 20-Day Slim Date Ribbon */}
       <div
         className={`${
           activeTab === 'map' ? 'hidden lg:block' : 'block'
@@ -90,12 +90,12 @@ export function RouteTab({
               {regionTheme.label}
             </span>
             <span className="text-[11px] text-[#8A817C] font-medium">
-              Day {current.day}/21
+              Day {current.day}/{DAYS.length}
             </span>
           </div>
         </div>
 
-        {/* 21-Day Horizontal Date Ribbon */}
+        {/* 20-Day Horizontal Date Ribbon */}
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-5 lg:px-4 pb-3 pt-0.5">
           {DAYS.map(d => {
             const isActive = d.day === current.day;
@@ -184,7 +184,7 @@ export function RouteTab({
               }
             }}
             onNextDay={() => {
-              if (current.day < 21) {
+              if (current.day < DAYS.length) {
                 onSelectDay({
                   day: current.day + 1,
                   shouldFly: true,

@@ -9,6 +9,5 @@ export const TRANSPORT_LEGS: TransportLeg[] = [
   { day: 'Day 12', route: 'Bolzano → Verona (3h) → Varenna', mode: 'Frecciarossa + Trenord', duration: '4h 30m rail', costEur: 35, costChf: 0, note: 'Store bags at Verona Porta Nuova (~€6) for lunch.' },
   { day: 'Day 14', route: 'Varenna → Milan → Brig → Zermatt', mode: 'Trenord + EuroCity + MGB', duration: '5h 15m', costEur: 15, costChf: 48, note: 'Swiss Half Fare Card kicks in at border.' },
   { day: 'Day 17', route: 'Zermatt → Lauterbrunnen', mode: 'SBB InterCity + Regio', duration: '2h 55m', costEur: 0, costChf: 36, note: 'Half Fare rate (CHF 72 full / CHF 0 STP).' },
-  { day: 'Day 20', route: 'Lauterbrunnen ↔ Lucerne', mode: 'Luzern–Interlaken Express', duration: '2h 20m ew', costEur: 0, costChf: 40, note: 'Day trip return w/ Half Fare.' },
-  { day: 'Day 21', route: 'Lauterbrunnen → Zurich Airport', mode: 'SBB via Interlaken/Bern', duration: '2h 43m', costEur: 0, costChf: 43.5, note: '07:31 train arrives ZRH at 10:14 AM.' },
+  { day: 'Day 20', route: 'Lauterbrunnen → Zurich Airport', mode: 'SBB via Interlaken/Bern', duration: '2h 43m', costEur: 0, costChf: 43.5, note: '08:01 train arrives ZRH at 10:44 AM.' },
 ];

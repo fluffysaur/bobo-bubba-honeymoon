@@ -51,7 +51,7 @@ export function BudgetTab({
   const categories: BudgetChartCategory[] = useMemo(
     () => [
       { label: 'Flights (Confirmed)', val: flightsSgd, color: '#8A817C' },
-      { label: 'Accommodation (20N)', val: hotelSgd, color: '#1C1917' },
+      { label: 'Accommodation (19N)', val: hotelSgd, color: '#1C1917' },
       {
         label: 'Rail, 6D Car & Swiss Pass',
         val: transportSgd,
@@ -213,7 +213,7 @@ export function BudgetTab({
                 htmlFor="sel-hotel"
                 className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8A817C] mb-1.5"
               >
-                Accommodation (20N)
+                Accommodation (19N)
               </label>
               <select
                 id="sel-hotel"

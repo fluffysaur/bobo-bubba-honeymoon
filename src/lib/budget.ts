@@ -53,13 +53,13 @@ export function computeBudgetSgd({
     hybrid: 225,
     boutique: 320,
   };
-  const hotelSgd = Math.round(20 * hotelPerNightSgd[hotelTier]);
+  const hotelSgd = Math.round(19 * hotelPerNightSgd[hotelTier]);
   const diningPerDaySgd: Record<DiningTier, number> = {
     supermarket: 28,
     balanced: 50,
     splurge: 85,
   };
-  const diningSgd = Math.round(21 * diningPerDaySgd[diningTier] * pax);
+  const diningSgd = Math.round(20 * diningPerDaySgd[diningTier] * pax);
   const itRailSgd = (14 + 28 + 22 + 55 + 35 + 15 + 32.5) * pax * EUR_TO_SGD;
   const carSgd = 390 * EUR_TO_SGD;
   const swissChf = swissPass === 'halffare' ? (150 + 144) * pax : (439 + 24) * pax;

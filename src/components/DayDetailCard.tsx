@@ -99,7 +99,7 @@ export function DayDetailCard({
           </button>
           <button
             type="button"
-            disabled={day.day === 21}
+            disabled={day.day === 20}
             onClick={onNextDay}
             aria-label="Next day"
             className="w-8 h-8 rounded-full bg-white/90 text-[#1C1917] flex items-center justify-center text-sm font-semibold hover:bg-white disabled:opacity-35 shadow-xs transition cursor-pointer disabled:cursor-default"

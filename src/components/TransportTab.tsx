@@ -34,7 +34,7 @@ const EXCURSION_ITEMS: Array<{
   },
   {
     key: 'lucerne',
-    label: 'Lucerne Day Trip + Lake Brienz Boat',
+    label: 'Optional: Lucerne Day Trip + Lake Brienz Boat',
     priceLabel: 'CHF 88 full',
   },
 ];
@@ -145,7 +145,7 @@ export function TransportTab({
                   Same-station Bolzano pickup &amp; return (~€50–65/day) for early Braies &amp; high passes.
                 </div>
                 <div>
-                  <span className="font-semibold text-[#2C4363]">Swiss Alps Rail (D14–21):</span>{' '}
+                  <span className="font-semibold text-[#2C4363]">Swiss Alps Rail (D14–20):</span>{' '}
                   Direct Varenna → Milan → Brig → Zermatt (5h 15m); saves ~S$280 vs St. Moritz detour.
                 </div>
               </div>
@@ -179,7 +179,7 @@ export function TransportTab({
             </div>
             <div className="card-editorial p-4">
               <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#3D5A80]">
-                Swiss Alps (D14–21 · 7 Nights)
+                Swiss Alps (D14–20 · 6 Nights)
               </div>
               <h3 className="text-[15px] font-semibold text-[#1C1917] mt-1">
                 Direct Varenna → Zermatt + SBB
@@ -284,7 +284,7 @@ export function TransportTab({
           <div className="rounded-[18px] bg-[#ECF1F7] border border-[#CFDCEB] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#3D5A80]">
-                Recommended for {paxLabel} (Days 14–21)
+                Recommended for {paxLabel} (Days 14–20)
               </div>
               <div className="text-[15px] font-semibold text-[#1C1917] mt-0.5">
                 {winner} saves CHF {savings} (~S$
@@ -379,7 +379,7 @@ export function TransportTab({
                   ~S${Math.round(stpTotal * CHF_TO_SGD)}
                 </div>
                 <p className="text-xs text-[#8A817C] mt-2 leading-relaxed">
-                  CHF 439/person (D14–21) · Hop-on rail convenience.
+                  CHF 439/person (D14–20) · Hop-on rail convenience.
                 </p>
               </div>
 

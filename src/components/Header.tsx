@@ -25,7 +25,7 @@ export function Header({
             Italy × Switzerland
           </h1>
           <span className="text-xs font-medium text-[#8A817C]">
-            11–31 Jul · 21 Days
+            11–30 Jul · 20 Days
           </span>
         </div>
 

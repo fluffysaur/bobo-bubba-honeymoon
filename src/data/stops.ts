@@ -9,8 +9,8 @@ export const STOPS: Stop[] = [
   { id: 'ortisei', name: 'West Dolomites (Ortisei)', short: 'W. Dolomites', country: 'IT', lat: 46.5670, lng: 11.6670, nights: 3, dates: '19–22 Jul', color: '#3F6F58', num: 6, tag: 'Seceda, Val di Funes & Alpe di Siusi', img: '/images/ortisei.jpg', mapQ: 'Ortisei, Val Gardena, Italy' },
   { id: 'como', name: 'Lake Como (Varenna)', short: 'Lake Como', country: 'IT', lat: 46.0170, lng: 9.2830, nights: 2, dates: '22–24 Jul', color: '#B85D43', num: 7, tag: 'Verona Stopover + Varenna & Bellagio', img: '/images/como.jpg', mapQ: 'Varenna, Lake Como, Italy' },
   { id: 'zermatt', name: 'Zermatt', short: 'Zermatt', country: 'CH', lat: 46.0170, lng: 7.7500, nights: 3, dates: '24–27 Jul', color: '#3D5A80', num: 8, tag: 'Matterhorn · Gornergrat · 5 Lakes', img: '/images/zermatt.jpg', mapQ: 'Zermatt, Switzerland' },
-  { id: 'lauterbrunnen', name: 'Lauterbrunnen', short: 'Lauterbrunnen', country: 'CH', lat: 46.5950, lng: 7.9075, nights: 4, dates: '27–31 Jul', color: '#3D5A80', num: 9, tag: 'Waterfalls, Schilthorn, Brienz & Lucerne Day', img: '/images/lauterbrunnen.jpg', mapQ: 'Lauterbrunnen, Switzerland' },
-  { id: 'zurich', name: 'Zurich Airport (ZRH)', short: 'ZRH Fly Out', country: 'CH', lat: 47.4647, lng: 8.5492, nights: 0, dates: '31 Jul (1 PM)', color: '#1C1917', num: 10, tag: 'Departure Flight to Singapore', img: '/images/lauterbrunnen.jpg', mapQ: 'Zurich Airport, Switzerland' },
+  { id: 'lauterbrunnen', name: 'Lauterbrunnen', short: 'Lauterbrunnen', country: 'CH', lat: 46.5950, lng: 7.9075, nights: 3, dates: '27–30 Jul', color: '#3D5A80', num: 9, tag: 'Waterfalls, Mürren, Schilthorn & Lake Brienz', img: '/images/lauterbrunnen.jpg', mapQ: 'Lauterbrunnen, Switzerland' },
+  { id: 'zurich', name: 'Zurich Airport (ZRH)', short: 'ZRH Fly Out', country: 'CH', lat: 47.4647, lng: 8.5492, nights: 0, dates: '30 Jul (1:30 PM)', color: '#1C1917', num: 10, tag: 'Departure Flight to Singapore', img: '/images/lauterbrunnen.jpg', mapQ: 'Zurich Airport, Switzerland' },
 ];
 
 export const WAYPOINTS = {
@@ -47,5 +47,4 @@ export const DAY_TRIPS: DayTrip[] = [
   { id: 'dt-bellagio', name: 'Bellagio & Balbianello', baseId: 'como', day: 13, lat: 45.9830, lng: 9.2500, note: 'Day 13 · Lake Como ferry', isRoad: false },
   { id: 'dt-gornergrat', name: 'Gornergrat (3,089m)', baseId: 'zermatt', day: 15, lat: 45.9833, lng: 7.7847, note: 'Day 15 · Cogwheel & Riffelsee', isRoad: false },
   { id: 'dt-schilthorn', name: 'Schilthorn / Mürren', baseId: 'lauterbrunnen', day: 19, lat: 46.5572, lng: 7.8353, note: 'Day 19 · Summit cable car', isRoad: false },
-  { id: 'dt-lucerne', name: 'Lucerne (Day Trip)', baseId: 'lauterbrunnen', day: 20, lat: 47.0502, lng: 8.3093, note: 'Day 20 · Luzern–Interlaken Express', isRoad: true },
 ];

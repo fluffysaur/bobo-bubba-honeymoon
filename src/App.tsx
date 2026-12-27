@@ -36,7 +36,7 @@ export default function App() {
     gornergrat: true,
     schilthorn: true,
     jungfrau: false,
-    lucerne: true,
+    lucerne: false,
   });
   const [hotelTier, setHotelTier] = useState<HotelTier>('hybrid');
   const [diningTier, setDiningTier] = useState<DiningTier>('supermarket');

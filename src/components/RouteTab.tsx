@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { DAYS } from '../data/days';
 import { STOPS } from '../data/stops';
 import { getEffectiveDay } from '../lib/itinerary';
 import { getRegionTheme } from '../lib/region';
-import type { DaySelection, SwapOptions, TabId } from '../types/itinerary';
+import type { DayPlan, DaySelection, Stop, SwapOptions, TabId } from '../types/itinerary';
 import { DayDetailCard } from './DayDetailCard';
 import { RouteMap } from './RouteMap';
 
@@ -12,10 +12,14 @@ interface RouteTabProps {
   selection: DaySelection;
   swaps: SwapOptions;
   onSelectDay: (selection: DaySelection) => void;
-  onSwitchToPlan: () => void;
   onToggleBologna: (checked: boolean) => void;
   onToggleVerona: (checked: boolean) => void;
   onToggleSchilthorn: (checked: boolean) => void;
+}
+
+interface StopGroup {
+  stop: Stop;
+  days: DayPlan[];
 }
 
 export function RouteTab({
@@ -23,7 +27,6 @@ export function RouteTab({
   selection,
   swaps,
   onSelectDay,
-  onSwitchToPlan,
   onToggleBologna,
   onToggleVerona,
   onToggleSchilthorn,
@@ -33,7 +36,10 @@ export function RouteTab({
       ? window.matchMedia('(min-width: 1024px)').matches
       : true,
   );
-  const activePillRef = useRef<HTMLButtonElement | null>(null);
+  const [stopSheetOpen, setStopSheetOpen] = useState(false);
+  const [mapSheetOpen, setMapSheetOpen] = useState(false);
+  const [direction, setDirection] = useState<'next' | 'prev'>('next');
+  const prevDayNumRef = useRef(selection.day);
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 1024px)');
@@ -42,162 +48,384 @@ export function RouteTab({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
+  useEffect(() => {
+    if (selection.day !== prevDayNumRef.current) {
+      setDirection(selection.day >= prevDayNumRef.current ? 'next' : 'prev');
+      prevDayNumRef.current = selection.day;
+    }
+  }, [selection.day]);
+
+  const stopGroups = useMemo<StopGroup[]>(() => {
+    return STOPS.map(stop => ({
+      stop,
+      days: DAYS.filter(d => d.stopId === stop.id),
+    })).filter(group => group.days.length > 0);
+  }, []);
+
   const rawCurrent = DAYS.find(d => d.day === selection.day) ?? DAYS[0];
   const current = getEffectiveDay(rawCurrent, swaps);
   const activeStop = STOPS.find(s => s.id === current.stopId) ?? STOPS[0];
   const regionTheme = getRegionTheme(current.stopId);
 
-  useEffect(() => {
-    activePillRef.current?.scrollIntoView({
-      inline: 'center',
-      block: 'nearest',
-      behavior: 'smooth',
-    });
-  }, [current.day, activeTab]);
+  const prevDay = DAYS.find(d => d.day === current.day - 1);
+  const nextDay = DAYS.find(d => d.day === current.day + 1);
 
-  const isRouteSectionActive = activeTab === 'plan' || activeTab === 'map';
+  // Keyboard navigation (← / →) on desktop when Trip tab is active
+  useEffect(() => {
+    if (activeTab !== 'plan') return;
+    function onKeyDown(e: KeyboardEvent) {
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'SELECT' ||
+          target.tagName === 'TEXTAREA')
+      ) {
+        return;
+      }
+      if (e.key === 'Escape') {
+        setStopSheetOpen(false);
+        setMapSheetOpen(false);
+      } else if (e.key === 'ArrowLeft' && selection.day > 1) {
+        onSelectDay({ day: selection.day - 1, shouldFly: true, openPop: true });
+      } else if (e.key === 'ArrowRight' && selection.day < DAYS.length) {
+        onSelectDay({ day: selection.day + 1, shouldFly: true, openPop: true });
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeTab, selection.day, onSelectDay]);
+
+  function handlePickDay(dayNum: number) {
+    onSelectDay({ day: dayNum, shouldFly: true, openPop: true });
+    setStopSheetOpen(false);
+  }
+
+  const isRouteSectionActive = activeTab === 'plan';
   const isMapVisible =
-    activeTab === 'map' || (isDesktop && activeTab === 'plan');
+    isRouteSectionActive && (isDesktop || mapSheetOpen);
 
   return (
     <section className={isRouteSectionActive ? 'block' : 'hidden'}>
-      {/* Sticky Region-Tinted Header + 20-Day Slim Date Ribbon */}
-      <div
-        className={`${
-          activeTab === 'map' ? 'hidden lg:block' : 'block'
-        } sticky top-0 lg:static z-20 backdrop-blur-md lg:backdrop-blur-none border-b lg:border lg:rounded-[18px] lg:mb-5 transition-colors`}
-        style={{
-          backgroundColor: regionTheme.headerBg,
-          borderColor: regionTheme.border,
-        }}
-      >
-        {/* Top Context Row */}
-        <div className="px-5 lg:px-4 pt-3 pb-2 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <span
-              className="w-2 h-2 rounded-full shrink-0"
-              style={{ backgroundColor: regionTheme.accent }}
-            />
-            <span className="text-[13px] font-semibold text-[#1C1917] truncate">
-              {activeStop.name}
-            </span>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <span
-              className="text-[11px] font-semibold uppercase tracking-[0.06em]"
-              style={{ color: regionTheme.text }}
-            >
-              {regionTheme.label}
-            </span>
-            <span className="text-[11px] text-[#8A817C] font-medium">
-              Day {current.day}/{DAYS.length}
-            </span>
-          </div>
-        </div>
+      {/* Mobile Minimal Sticky Top Bar: Stop Picker Chip + Map Sheet Button */}
+      <div className="lg:hidden sticky top-0 z-20 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#EFEAE2] px-5 py-3 flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={() => setStopSheetOpen(true)}
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition active:scale-95 cursor-pointer min-w-0"
+          style={{
+            backgroundColor: regionTheme.soft,
+            color: regionTheme.text,
+            border: `1px solid ${regionTheme.border}`,
+          }}
+        >
+          <span
+            className="w-2 h-2 rounded-full shrink-0"
+            style={{ backgroundColor: regionTheme.accent }}
+          />
+          <span className="truncate">
+            {activeStop.short}
+            {activeStop.nights > 0 ? ` · ${activeStop.nights}N` : ''}
+          </span>
+          <span className="opacity-70 shrink-0">▾</span>
+        </button>
 
-        {/* 20-Day Horizontal Date Ribbon */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-5 lg:px-4 pb-3 pt-0.5">
-          {DAYS.map(d => {
-            const isActive = d.day === current.day;
-            const dTheme = getRegionTheme(d.stopId);
-            const dayNum = d.date.split(' ')[0];
-            return (
-              <button
-                key={d.day}
-                ref={isActive ? activePillRef : null}
-                type="button"
-                onClick={() =>
-                  onSelectDay({ day: d.day, shouldFly: true, openPop: true })
-                }
-                className={`shrink-0 flex flex-col items-center justify-center min-w-[44px] py-1.5 px-2 rounded-xl transition cursor-pointer ${
-                  isActive
-                    ? 'text-white shadow-xs'
-                    : 'bg-white/75 text-[#57534E] hover:bg-white border border-[#E7E1D8]/70'
-                }`}
-                style={
-                  isActive
-                    ? { backgroundColor: dTheme.accent }
-                    : undefined
-                }
-              >
-                <span
-                  className={`text-[10px] font-medium leading-none ${
-                    isActive ? 'text-white/80' : 'text-[#8A817C]'
-                  }`}
-                >
-                  D{d.day}
-                </span>
-                <span className="text-[13px] font-semibold leading-tight mt-0.5">
-                  {dayNum}
-                </span>
-                <span
-                  className="w-1 h-1 rounded-full mt-0.5"
-                  style={{
-                    backgroundColor: isActive
-                      ? 'rgba(255,255,255,0.85)'
-                      : d.isMove
-                        ? dTheme.accent
-                        : 'transparent',
-                  }}
-                />
-              </button>
-            );
-          })}
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="text-[11px] font-semibold text-[#8A817C]">
+            D{current.day}/{DAYS.length}
+          </span>
+          <button
+            type="button"
+            onClick={() => setMapSheetOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E7E1D8] text-[#1C1917] shadow-2xs active:scale-95 transition cursor-pointer"
+          >
+            <span aria-hidden="true">🗺</span>
+            <span>Map</span>
+          </button>
         </div>
       </div>
 
-      {/* Main Content: Map (Mobile full-screen tab / Desktop left 7 cols) + Editorial Day Sheet (Mobile Plan tab / Desktop right 5 cols) */}
-      <div className="lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
-        <div
-          className={`lg:col-span-7 lg:sticky lg:top-20 ${
-            activeTab === 'map'
-              ? 'block h-[calc(100dvh-60px)] lg:h-auto'
-              : 'hidden lg:block'
-          }`}
-        >
-          <RouteMap
-            selection={selection}
-            activeStop={activeStop}
-            currentDay={current}
-            isVisible={isMapVisible}
-            onSelectDay={onSelectDay}
-            onSwitchToPlan={onSwitchToPlan}
-          />
-        </div>
+      {/* Desktop 3-Column Workspace: Left Stop Sidebar (2 cols) + Center Reading (5 cols) + Right Sticky Map (5 cols) */}
+      <div className="lg:grid lg:grid-cols-12 lg:gap-7 lg:items-start">
+        {/* Desktop Left Stop Index Sidebar */}
+        <aside className="hidden lg:block lg:col-span-3 xl:col-span-3 lg:sticky lg:top-20">
+          <div className="card-editorial p-3 space-y-1 max-h-[calc(100dvh-108px)] overflow-y-auto scrollbar-thin">
+            <div className="px-2.5 pt-1 pb-2 flex items-center justify-between">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8A817C]">
+                Trip Chapters
+              </span>
+              <span className="text-[11px] text-[#8A817C]">
+                {stopGroups.length} stops
+              </span>
+            </div>
 
-        <div
-          className={`lg:col-span-5 ${
-            activeTab === 'map' ? 'hidden lg:block' : 'block px-5 lg:px-0 pt-4 lg:pt-0'
-          }`}
-        >
+            {stopGroups.map(({ stop, days }) => {
+              const isStopActive = stop.id === activeStop.id;
+              const sTheme = getRegionTheme(stop.id);
+              return (
+                <div
+                  key={stop.id}
+                  className={`rounded-2xl transition ${
+                    isStopActive
+                      ? 'bg-[#FAF8F5] border border-[#E7E1D8]/90 p-2'
+                      : 'p-1'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => handlePickDay(days[0].day)}
+                    className={`w-full flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-left transition cursor-pointer ${
+                      isStopActive
+                        ? ''
+                        : 'hover:bg-[#F3EFE8]/70'
+                    }`}
+                  >
+                    <img
+                      src={stop.img}
+                      alt={stop.short}
+                      className="w-8 h-8 rounded-lg object-cover shrink-0 bg-[#E7E1D8]"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[13px] font-semibold text-[#1C1917] truncate">
+                        {stop.short}
+                      </div>
+                      <div className="text-[11px] text-[#8A817C] truncate">
+                        {stop.dates}
+                        {stop.nights > 0 ? ` · ${stop.nights}N` : ''}
+                      </div>
+                    </div>
+                    <span
+                      className="w-2 h-2 rounded-full shrink-0"
+                      style={{
+                        backgroundColor: isStopActive
+                          ? sTheme.accent
+                          : 'transparent',
+                      }}
+                    />
+                  </button>
+
+                  {isStopActive && (
+                    <div className="mt-1.5 pl-1 space-y-1">
+                      {days.map(d => {
+                        const isDayActive = d.day === current.day;
+                        return (
+                          <button
+                            key={d.day}
+                            type="button"
+                            onClick={() => handlePickDay(d.day)}
+                            className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-left text-xs transition cursor-pointer ${
+                              isDayActive
+                                ? 'text-white font-semibold shadow-2xs'
+                                : 'text-[#57534E] hover:bg-white'
+                            }`}
+                            style={
+                              isDayActive
+                                ? { backgroundColor: sTheme.accent }
+                                : undefined
+                            }
+                          >
+                            <span className="truncate">
+                              D{d.day} · {d.title.split('·')[0].trim()}
+                            </span>
+                            <span
+                              className={`text-[10px] shrink-0 ${
+                                isDayActive ? 'text-white/80' : 'text-[#8A817C]'
+                              }`}
+                            >
+                              {d.date}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </aside>
+
+        {/* Center Airy Editorial Day Reading Column */}
+        <div className="lg:col-span-5 px-5 lg:px-0 pt-5 lg:pt-0">
           <DayDetailCard
             day={current}
             activeStop={activeStop}
             swaps={swaps}
+            direction={direction}
+            prevDay={prevDay}
+            nextDay={nextDay}
             onPrevDay={() => {
-              if (current.day > 1) {
-                onSelectDay({
-                  day: current.day - 1,
-                  shouldFly: true,
-                  openPop: true,
-                });
-              }
+              if (prevDay) handlePickDay(prevDay.day);
             }}
             onNextDay={() => {
-              if (current.day < DAYS.length) {
-                onSelectDay({
-                  day: current.day + 1,
-                  shouldFly: true,
-                  openPop: true,
-                });
-              }
+              if (nextDay) handlePickDay(nextDay.day);
             }}
             onToggleBologna={onToggleBologna}
             onToggleVerona={onToggleVerona}
             onToggleSchilthorn={onToggleSchilthorn}
           />
         </div>
+
+        {/* Right Sticky Map on Desktop / Spring Bottom Sheet on Mobile (always mounted for Leaflet + OSRM!) */}
+        <div
+          className={
+            mapSheetOpen
+              ? 'fixed inset-0 z-50 bg-[#1C1917]/40 backdrop-blur-[2px] flex items-end lg:static lg:inset-auto lg:z-auto lg:bg-transparent lg:backdrop-blur-none lg:block lg:col-span-4 lg:sticky lg:top-20 anim-backdrop-in lg:animate-none'
+              : 'hidden lg:block lg:col-span-4 lg:sticky lg:top-20'
+          }
+          onClick={e => {
+            if (!isDesktop && e.target === e.currentTarget) {
+              setMapSheetOpen(false);
+            }
+          }}
+        >
+          <div
+            className={
+              mapSheetOpen
+                ? 'w-full h-[82dvh] bg-[#FAF8F5] rounded-t-[26px] p-4 flex flex-col shadow-2xl anim-sheet-up lg:animate-none lg:h-auto lg:bg-transparent lg:rounded-none lg:p-0 lg:shadow-none lg:block'
+                : 'w-full'
+            }
+          >
+            {/* Mobile Sheet Handle & Header */}
+            <div className="lg:hidden flex flex-col items-center mb-3 shrink-0">
+              <div className="w-10 h-1 rounded-full bg-[#D6CFC5] mb-3" />
+              <div className="w-full flex items-center justify-between">
+                <div>
+                  <div className="text-[15px] font-semibold text-[#1C1917]">
+                    {activeStop.name} · Route Map
+                  </div>
+                  <div className="text-xs text-[#8A817C]">
+                    Day {current.day} · {current.date}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMapSheetOpen(false)}
+                  className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F3EFE8] text-[#1C1917] active:scale-95 transition cursor-pointer"
+                >
+                  Done
+                </button>
+              </div>
+            </div>
+
+            <div className="flex-1 min-h-0 lg:flex-none rounded-[18px] overflow-hidden lg:overflow-visible">
+              <RouteMap
+                selection={selection}
+                activeStop={activeStop}
+                currentDay={current}
+                isVisible={isMapVisible}
+                onSelectDay={sel => {
+                  onSelectDay(sel);
+                }}
+                onSwitchToPlan={() => setMapSheetOpen(false)}
+              />
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Mobile Stop Picker Spring Bottom Sheet */}
+      {stopSheetOpen && (
+        <div
+          className="lg:hidden fixed inset-0 z-50 bg-[#1C1917]/40 backdrop-blur-[2px] flex items-end anim-backdrop-in"
+          onClick={e => {
+            if (e.target === e.currentTarget) setStopSheetOpen(false);
+          }}
+        >
+          <div className="w-full max-h-[82dvh] bg-[#FAF8F5] rounded-t-[26px] px-5 pt-3 pb-8 flex flex-col shadow-2xl anim-sheet-up">
+            <div className="w-10 h-1 rounded-full bg-[#D6CFC5] mx-auto mb-3 shrink-0" />
+            <div className="flex items-center justify-between mb-4 shrink-0">
+              <div>
+                <h3 className="font-serif-editorial text-[24px] leading-none text-[#1C1917]">
+                  Jump to Stop
+                </h3>
+                <p className="text-xs text-[#8A817C] mt-1">
+                  11–30 Jul · 20 Days across Italy &amp; Switzerland
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setStopSheetOpen(false)}
+                className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F3EFE8] text-[#1C1917] active:scale-95 transition cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+
+            <div className="overflow-y-auto space-y-2.5 pr-0.5">
+              {stopGroups.map(({ stop, days }) => {
+                const isStopActive = stop.id === activeStop.id;
+                const sTheme = getRegionTheme(stop.id);
+                return (
+                  <div
+                    key={stop.id}
+                    className={`rounded-[18px] p-3 border transition ${
+                      isStopActive
+                        ? 'bg-white border-[#D6CFC5] shadow-xs'
+                        : 'bg-white/75 border-[#EFEAE2]'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handlePickDay(days[0].day)}
+                      className="w-full flex items-center gap-3 text-left cursor-pointer"
+                    >
+                      <img
+                        src={stop.img}
+                        alt={stop.name}
+                        className="w-11 h-11 rounded-xl object-cover shrink-0 bg-[#E7E1D8]"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[14px] font-semibold text-[#1C1917] truncate">
+                          {stop.name}
+                        </div>
+                        <div className="text-xs text-[#8A817C]">
+                          {stop.dates}
+                          {stop.nights > 0 ? ` · ${stop.nights} nights` : ' · Fly Out'}
+                        </div>
+                      </div>
+                      <span
+                        className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full shrink-0"
+                        style={{
+                          backgroundColor: sTheme.soft,
+                          color: sTheme.text,
+                        }}
+                      >
+                        {stop.country}
+                      </span>
+                    </button>
+
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {days.map(d => {
+                        const isDayActive = d.day === current.day;
+                        return (
+                          <button
+                            key={d.day}
+                            type="button"
+                            onClick={() => handlePickDay(d.day)}
+                            className={`px-3 py-1 rounded-full text-xs font-medium transition active:scale-95 cursor-pointer ${
+                              isDayActive
+                                ? 'text-white shadow-2xs'
+                                : 'bg-[#FAF8F5] text-[#57534E] border border-[#E7E1D8]'
+                            }`}
+                            style={
+                              isDayActive
+                                ? { backgroundColor: sTheme.accent }
+                                : undefined
+                            }
+                          >
+                            D{d.day} · {d.date}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -1,4 +1,4 @@
-export type TabId = 'plan' | 'map' | 'transit' | 'prep';
+export type TabId = 'plan' | 'transit' | 'prep';
 
 export type RegionId = 'italy' | 'dolomites' | 'swiss';
 

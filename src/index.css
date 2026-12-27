@@ -78,3 +78,85 @@ body {
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
+
+/* A3a-2 Motion: Directional Chapter Slide + Card Stagger + Spring Sheet */
+@keyframes daySlideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes daySlideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes placeCardPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.anim-day-next {
+  animation: daySlideFromRight 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-day-prev {
+  animation: daySlideFromLeft 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-place-card {
+  animation: placeCardPop 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-sheet-up {
+  animation: sheetSlideUp 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-backdrop-in {
+  animation: backdropFadeIn 220ms ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-day-next,
+  .anim-day-prev,
+  .anim-place-card,
+  .anim-sheet-up,
+  .anim-backdrop-in {
+    animation: none !important;
+  }
+}

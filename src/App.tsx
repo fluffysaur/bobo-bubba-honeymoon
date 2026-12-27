@@ -94,20 +94,13 @@ export default function App() {
         onSelectTab={setActiveTab}
       />
 
-      <main
-        className={`flex-1 w-full ${
-          activeTab === 'map'
-            ? 'lg:max-w-7xl lg:mx-auto lg:px-6 lg:py-5 pb-[60px] lg:pb-8'
-            : 'max-w-7xl mx-auto lg:px-6 lg:py-5 pb-24 lg:pb-8'
-        }`}
-      >
+      <main className="flex-1 w-full max-w-[1400px] mx-auto lg:px-6 lg:py-6 pb-24 lg:pb-10">
         {/* Keep RouteTab mounted so the Leaflet map and OSRM polylines persist across tab switches. */}
         <RouteTab
           activeTab={activeTab}
           selection={selection}
           swaps={swaps}
           onSelectDay={setSelection}
-          onSwitchToPlan={() => setActiveTab('plan')}
           onToggleBologna={checked =>
             setSwaps(prev => ({ ...prev, bologna: checked }))
           }

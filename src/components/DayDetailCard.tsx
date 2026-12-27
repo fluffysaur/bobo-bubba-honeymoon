@@ -42,25 +42,25 @@ export function DayDetailCard({
 
   const planChoices: Partial<Record<number, PlanChoice>> = {
     3: {
-      hint: 'Bologna is 37m away by fast train',
+      hint: 'Uffizi & Bologna saves ~S$225 for 2 (37m fast train)',
       options: [
-        { label: 'Siena & Tuscany', swapValue: false },
+        { label: 'Tuscany Winery', swapValue: false },
         { label: 'Uffizi & Bologna', swapValue: true },
       ],
       current: swaps.bologna,
       onChange: onToggleBologna,
     },
     12: {
-      hint: 'The stopover adds 3 hours for lunch & the Arena',
+      hint: 'Verona stopover adds 3 hours for lunch & the Arena',
       options: [
-        { label: 'Verona stopover', swapValue: true },
         { label: 'Straight to Como', swapValue: false },
+        { label: 'Verona stopover', swapValue: true },
       ],
       current: swaps.verona,
       onChange: onToggleVerona,
     },
     19: {
-      hint: 'Schilthorn saves ~S$225 for 2',
+      hint: 'Schilthorn saves ~S$238 for 2',
       options: [
         { label: 'Schilthorn', swapValue: true },
         { label: 'Jungfraujoch', swapValue: false },

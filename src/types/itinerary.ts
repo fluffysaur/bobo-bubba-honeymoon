@@ -4,9 +4,9 @@ export type RegionId = 'italy' | 'dolomites' | 'swiss';
 
 export type PaxCount = 1 | 2;
 
-export type HotelTier = 'gateway' | 'hybrid' | 'boutique';
+export type HotelTier = 'midrange' | 'hero' | 'boutique';
 
-export type DiningTier = 'supermarket' | 'balanced' | 'splurge';
+export type DiningTier = 'lean' | 'hybrid' | 'splurge';
 
 export type SwissPassStrategy = 'halffare' | 'stp';
 

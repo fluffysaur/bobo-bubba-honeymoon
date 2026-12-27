@@ -18,11 +18,13 @@ export function loadChecklist(): ChecklistItem[] {
   try {
     const saved = localStorage.getItem(CHECKLIST_STORAGE_KEY);
     if (saved) {
-      // Ticks come from storage, wording from the app, so copy edits still show.
-      return (JSON.parse(saved) as ChecklistItem[]).map(item => ({
+      // Ticks come from storage, wording & new items come from the app.
+      const doneById = new Map(
+        (JSON.parse(saved) as ChecklistItem[]).map(item => [item.id, item.done]),
+      );
+      return CHECKLIST_DEFAULT.map(item => ({
         ...item,
-        ...CHECKLIST_DEFAULT.find(d => d.id === item.id),
-        done: item.done,
+        done: doneById.get(item.id) ?? item.done,
       }));
     }
   } catch {
@@ -44,6 +46,7 @@ export interface BudgetInputs {
   hotelTier: HotelTier;
   diningTier: DiningTier;
   swissPass: SwissPassStrategy;
+  bolognaSwap: boolean;
   schilthornSwap: boolean;
 }
 
@@ -52,26 +55,35 @@ export function computeBudgetSgd({
   hotelTier,
   diningTier,
   swissPass,
+  bolognaSwap,
   schilthornSwap,
 }: BudgetInputs): BudgetBreakdown {
-  const flightsSgd = 1930 * pax;
+  // SQ 366 SIN->FCO (S$620.60 pp, booked) + CX ZRH->HKG->SIN (CHF 817.75 pp, planned)
+  const flightsSgd = Math.round((620.6 + 817.75 * CHF_TO_SGD) * pax);
   const hotelPerNightSgd: Record<HotelTier, number> = {
-    gateway: 185,
-    hybrid: 225,
-    boutique: 320,
+    midrange: 215,
+    hero: 247,
+    boutique: 325,
   };
   const hotelSgd = Math.round(19 * hotelPerNightSgd[hotelTier]);
   const diningPerDaySgd: Record<DiningTier, number> = {
-    supermarket: 28,
-    balanced: 50,
-    splurge: 85,
+    lean: 30,
+    hybrid: 38,
+    splurge: 75,
   };
   const diningSgd = Math.round(20 * diningPerDaySgd[diningTier] * pax);
-  const itRailSgd = (14 + 28 + 22 + 55 + 35 + 15 + 32.5) * pax * EUR_TO_SGD;
-  const carSgd = 390 * EUR_TO_SGD;
+  const itRailSgd = (28 + 22 + 55 + 35 + 15 + 32.5) * pax * EUR_TO_SGD;
+  const romeTaxiSgd = 55 * EUR_TO_SGD;
+  const carSgd = 490 * EUR_TO_SGD;
   const swissChf = swissPass === 'halffare' ? (150 + 144) * pax : (439 + 24) * pax;
-  const transportSgd = Math.round(itRailSgd + carSgd + swissChf * CHF_TO_SGD);
-  const itSightSgd = 180 * pax * EUR_TO_SGD;
+  const transportSgd = Math.round(
+    itRailSgd + romeTaxiSgd + carSgd + swissChf * CHF_TO_SGD,
+  );
+  // Day 3 Tuscany winery tour (+€100 pp net) vs Uffizi + Bologna fast train (+€25 pp);
+  // Day 13 classic Lake Como wooden boat tour (+€95 pp).
+  const tuscanyDayEur = bolognaSwap ? 25 : 100;
+  const comoBoatEur = 95;
+  const itSightSgd = (180 + tuscanyDayEur + comoBoatEur) * pax * EUR_TO_SGD;
   const jungfrauChf = schilthornSwap ? 54 : swissPass === 'halffare' ? 127.4 : 186.1;
   const chSightChf = (66 + jungfrauChf) * pax;
   const excursionsSgd = Math.round(itSightSgd + chSightChf * CHF_TO_SGD);

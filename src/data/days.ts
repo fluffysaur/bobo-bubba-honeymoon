@@ -5,52 +5,51 @@ export const DAYS: DayPlan[] = [
     day: 1, date: '11 Jul', stopId: 'rome', legTo: null, isMove: false,
     title: 'Rome: Pantheon, Trevi & Trastevere',
     morning: [
-      { kind: 'activity', lead: 'Land at Rome Fiumicino' },
-      { kind: 'travel', mode: 'train', route: { from: 'Fiumicino Airport', to: 'Roma Termini' }, service: 'Leonardo Express', duration: '32m', price: '€14 pp' },
-      { kind: 'activity', lead: 'Drop bags near Termini', detail: 'Check in or store luggage at station-area B&B' },
+      { kind: 'activity', time: '08:05', lead: 'Land at Rome Fiumicino (SQ 366)' },
+      { kind: 'travel', mode: 'car', route: { from: 'Fiumicino Airport', to: 'Central Rome' }, service: 'Official fixed-rate taxi', duration: '~45m', price: '€55 total' },
+      { kind: 'activity', lead: 'Drop bags in Monti / Centro', detail: 'Check in or store luggage at central boutique hotel' },
     ],
     afternoon: [
       { kind: 'activity', lead: 'Historic center loop', detail: 'Pantheon (€5), Piazza Navona, then Trevi Fountain', places: ['Pantheon, Rome', 'Trevi Fountain, Rome'] },
       { kind: 'activity', lead: 'Spanish Steps & gelato', detail: 'Easy pace after the overnight flight' },
     ],
     evening: [
-      { kind: 'activity', lead: 'Trastevere sunset dinner', detail: 'Cacio e pepe & carbonara in the backstreets', places: ['Trastevere, Rome'] },
-      { kind: 'activity', lead: 'Carrefour Express', detail: 'Grab fruit & water for tomorrow’s early start' },
+      { kind: 'activity', lead: 'Trastevere sunset dinner', detail: 'Cacio e pepe, carbonara & Roman wine in the backstreets', places: ['Trastevere, Rome'] },
     ],
-    tip: 'Staying just 1 night saves hotel budget while still letting you experience Rome at golden hour.',
+    tip: 'Taking the fixed-rate €55 FCO taxi straight to a central Monti/Centro boutique hotel turns Day 1 into a smooth, effortless honeymoon arrival.',
   },
   {
     day: 2, date: '12 Jul', stopId: 'florence', legTo: 'florence', isMove: true,
     title: 'Colosseum, then Florence highlights',
     morning: [
       { kind: 'activity', time: '08:30', lead: 'Colosseum & Roman Forum', detail: 'Pre-booked timed entry before the heat', places: ['Colosseum, Rome'] },
-      { kind: 'travel', mode: 'train', route: { from: 'Roma Termini', to: 'Firenze SMN' }, service: 'Frecciarossa or Italo', duration: '1h 25m', price: '€15–35 pp', note: 'Late morning, after grabbing bags near Termini' },
+      { kind: 'travel', mode: 'train', route: { from: 'Roma Termini', to: 'Firenze SMN' }, service: 'Frecciarossa or Italo', duration: '1h 25m', price: '€15–35 pp', note: 'Late morning, after a short hop to Termini' },
     ],
     afternoon: [
-      { kind: 'activity', lead: 'Duomo & Ponte Vecchio', detail: 'Drop bags and walk the historic core', places: ['Duomo di Firenze'] },
+      { kind: 'activity', lead: 'Duomo & Ponte Vecchio', detail: 'Drop bags in Oltrarno / Centro and walk the historic core', places: ['Duomo di Firenze'] },
       { kind: 'activity', time: '17:00', lead: 'Accademia Gallery', detail: 'Quieter late slot for Michelangelo’s David' },
     ],
     evening: [
-      { kind: 'activity', lead: 'Piazzale Michelangelo sunset', detail: 'Picnic with Esselunga wine & focaccia', places: ['Piazzale Michelangelo, Florence'] },
+      { kind: 'activity', lead: 'Piazzale Michelangelo sunset', detail: 'Golden-hour aperitivo overlooking Florence', places: ['Piazzale Michelangelo, Florence'] },
       { kind: 'activity', lead: 'Bistecca alla fiorentina', detail: 'Classic Florentine dinner nearby' },
     ],
     tip: 'Doing Florence city highlights today frees up all of Day 3 for your Tuscany day trip.',
   },
   {
     day: 3, date: '13 Jul', stopId: 'florence', legTo: null, isMove: false,
-    title: 'Tuscany day trip to Siena & San Gimignano',
+    title: 'Tuscany Val d’Orcia & Chianti winery tour',
     morning: [
-      { kind: 'travel', mode: 'bus', route: { from: 'Florence', to: 'Siena' }, service: 'Autolinee Toscane bus or regional train', duration: '~1h 15m each way', price: '~€20 pp' },
-      { kind: 'activity', lead: 'Piazza del Campo & Cathedral', detail: 'Explore Siena’s striped Duomo and backstreets', places: ['Piazza del Campo, Siena'] },
+      { kind: 'travel', mode: 'bus', route: { from: 'Florence', to: 'Tuscany Countryside' }, service: 'Small-group winery tour', duration: 'Full day', price: '~€120 pp' },
+      { kind: 'activity', lead: 'Siena & Val d’Orcia cypress hills', detail: 'Piazza del Campo & scenic Tuscan countryside stops', places: ['Val d Orcia, Tuscany', 'Piazza del Campo, Siena'] },
     ],
     afternoon: [
+      { kind: 'activity', lead: 'Estate winery tasting & farmhouse lunch', detail: 'Chianti / Brunello pairings overlooking the vineyards' },
       { kind: 'activity', lead: 'Hilltop San Gimignano', detail: 'Medieval towers & gelato at Piazza della Cisterna', places: ['San Gimignano, Italy'] },
-      { kind: 'activity', lead: 'Optional winery tour', detail: 'Or swap for a Chianti / Val d’Orcia small-group tour', places: ['Val d Orcia, Tuscany'] },
     ],
     evening: [
       { kind: 'activity', lead: 'Return to Florence', detail: 'Relaxed dinner in Oltrarno / Santo Spirito' },
     ],
-    tip: 'Want a Val d’Orcia cypress-hills & winery tour instead of public buses? Small-group tours from Florence run ~€100–140 pp.',
+    tip: 'Switch plans above to Uffizi & Bologna if you prefer a foodie city afternoon instead (saves ~S$225 for two).',
   },
   {
     day: 4, date: '14 Jul', stopId: 'cinqueterre', legTo: 'cinqueterre', isMove: true,
@@ -60,13 +59,13 @@ export const DAYS: DayPlan[] = [
       { kind: 'activity', lead: '2h Leaning Tower stopover', detail: 'Walk Piazza dei Miracoli without detouring', places: ['Leaning Tower of Pisa'] },
     ],
     afternoon: [
-      { kind: 'activity', lead: 'Continue to Cinque Terre', detail: 'Base in Levanto (4m from Monterosso, ~40% cheaper) or Monterosso', places: ['Levanto, Italy', 'Monterosso al Mare'] },
-      { kind: 'activity', lead: 'Settle by the coast', detail: 'Beach dip or village stroll' },
+      { kind: 'activity', lead: 'Check in inside Cinque Terre', detail: 'Stay right in Monterosso al Mare or Vernazza for quiet evenings after day-trippers leave', places: ['Monterosso al Mare', 'Vernazza, Italy'] },
+      { kind: 'activity', lead: 'Settle by the coast', detail: 'Beach dip or harbor stroll' },
     ],
     evening: [
       { kind: 'activity', lead: 'Ligurian seafood dinner', detail: 'Grilled prawns & trofie al pesto at sunset' },
     ],
-    tip: 'Levanto is on the exact same Cinque Terre Express rail line with flat beaches and much better apartment rates.',
+    tip: 'Staying inside Monterosso or Vernazza lets you enjoy sunrise and golden hour in the villages without commuting.',
   },
   {
     day: 5, date: '15 Jul', stopId: 'cinqueterre', legTo: null, isMove: false,
@@ -92,12 +91,12 @@ export const DAYS: DayPlan[] = [
       { kind: 'travel', mode: 'train', route: { from: 'Cinque Terre', to: 'Bolzano', via: 'Milan & Verona' }, duration: '~5h 45m', price: '€55 pp', note: 'Take an early train north' },
     ],
     afternoon: [
-      { kind: 'activity', lead: 'Pick up 6-day rental car', detail: 'Compact car at Bolzano station (~€55/day)', places: ['Bolzano Railway Station'] },
+      { kind: 'activity', lead: 'Pick up 6-day automatic car', detail: 'Automatic w/ full CDW at Bolzano station (~€490 total incl. fuel/tolls)', places: ['Bolzano Railway Station'] },
       { kind: 'travel', mode: 'car', route: { from: 'Bolzano', to: 'Cortina / Dobbiaco' }, service: 'Great Dolomites Road', duration: '2h 15m' },
       { kind: 'activity', lead: 'Lago di Carezza', detail: 'On the scenic drive east', places: ['Lago di Carezza'] },
     ],
     evening: [
-      { kind: 'activity', lead: 'Check into East Dolomites', detail: 'Cook in or grab South Tyrolean dinner', places: ["Cortina d'Ampezzo, Italy"] },
+      { kind: 'activity', lead: 'Check into East Dolomites', detail: 'Settle in & enjoy a hearty South Tyrolean dinner out', places: ["Cortina d'Ampezzo, Italy"] },
     ],
     tip: 'Bring your International Driving Permit (IDP) for Bolzano pickup.',
   },
@@ -113,7 +112,7 @@ export const DAYS: DayPlan[] = [
       { kind: 'activity', lead: '10 km Tre Cime loop hike', detail: 'Classic Dolomites amphitheater views from Rifugio Auronzo', places: ['Tre Cime di Lavaredo', 'Rifugio Auronzo, Tre Cime'] },
     ],
     evening: [
-      { kind: 'activity', lead: 'Relaxed base dinner', detail: 'Rest legs back at your East Dolomites apartment' },
+      { kind: 'activity', lead: 'South Tyrolean dinner', detail: 'Casunziei, speck & mountain wine after a big hiking day' },
     ],
     tip: 'Pre-book Lago di Braies parking and the Tre Cime toll slot online as soon as summer dates open.',
   },
@@ -142,10 +141,10 @@ export const DAYS: DayPlan[] = [
     ],
     afternoon: [
       { kind: 'activity', lead: 'Cross Alta Badia & Passo Gardena', detail: 'Drop into Val Gardena', places: ['Passo Gardena, Italy'] },
-      { kind: 'activity', lead: 'Check into Ortisei apartment', detail: 'Mountain-view base for the next 3 nights' },
+      { kind: 'activity', lead: 'Check into Ortisei 4★ spa hotel', detail: 'Hero splurge stay (3N) with alpine wellness & half-board dinners' },
     ],
     evening: [
-      { kind: 'activity', lead: 'Ortisei pedestrian center', detail: 'Evening stroll & grocery run at Despar/Coop', places: ['Ortisei, Val Gardena'] },
+      { kind: 'activity', lead: 'Ortisei stroll & half-board dinner', detail: 'Pedestrian center walk, then a 4-course Ladin dinner at the hotel', places: ['Ortisei, Val Gardena'] },
     ],
     tip: 'Refuel in the valleys, because mountain pass petrol stations are rare.',
   },
@@ -161,7 +160,7 @@ export const DAYS: DayPlan[] = [
       { kind: 'activity', lead: 'Val di Funes viewpoints', detail: 'San Giovanni in Ranui & Santa Maddalena', places: ['Chiesa di San Giovanni in Ranui', 'Santa Maddalena, Val di Funes'] },
     ],
     evening: [
-      { kind: 'activity', lead: 'Balcony dinner in Ortisei', detail: 'Cook in with sunset views over Val Gardena' },
+      { kind: 'activity', lead: 'Spa soak & half-board dinner', detail: 'Heated infinity pool sunset & 4-course dinner included at your hotel' },
     ],
     tip: 'Book Seceda cable car online for a timed slot and small early-bird discount.',
   },
@@ -173,42 +172,41 @@ export const DAYS: DayPlan[] = [
       { kind: 'activity', lead: 'Alpe di Siusi meadows', detail: 'Effortless walks across Europe’s largest alpine meadow', places: ['Alpe di Siusi, Italy'] },
     ],
     afternoon: [
-      { kind: 'activity', lead: 'Passo Sella scenic loop', detail: 'Short drive beneath the Sassolungo massif, or spa/rest', places: ['Passo Sella, Italy'] },
+      { kind: 'activity', lead: 'Passo Sella & alpine spa afternoon', detail: 'Short scenic loop beneath Sassolungo, then unwind in the hotel sauna & pool', places: ['Passo Sella, Italy'] },
     ],
     evening: [
-      { kind: 'activity', lead: 'Pack for Bolzano car drop-off', detail: 'Early 45m drive tomorrow morning' },
+      { kind: 'activity', lead: 'Final Ortisei half-board dinner', detail: 'Last gourmet mountain dinner & pack for Bolzano car drop-off' },
     ],
     tip: 'Alpe di Siusi closes to private cars 09:00–17:00, so the Ortisei gondola is the stress-free way up.',
   },
   {
     day: 12, date: '22 Jul', stopId: 'como', legTo: 'como', isMove: true,
-    title: 'Bolzano to Lake Como via Verona',
+    title: 'Bolzano straight to Lake Como',
     morning: [
       { kind: 'travel', mode: 'car', route: { from: 'Ortisei', to: 'Bolzano' }, duration: '45m' },
-      { kind: 'activity', time: '09:00', lead: 'Drop car at Bolzano', detail: 'Return it at the station' },
-      { kind: 'travel', mode: 'train', route: { from: 'Bolzano', to: 'Verona Porta Nuova' }, service: 'Direct train south', duration: '1h 30m' },
+      { kind: 'activity', time: '09:00', lead: 'Drop car at Bolzano', detail: 'Return it at the station', places: ['Bolzano Railway Station'] },
+      { kind: 'travel', mode: 'train', route: { from: 'Bolzano', to: 'Varenna-Esino', via: 'Milano Centrale' }, duration: '~4h 30m', price: '€35 pp', note: 'The last stretch from Milan is 1h 04m on Trenord' },
     ],
     afternoon: [
-      { kind: 'activity', lead: '3-hour Verona stopover', detail: 'Store bags (~€6/bag), then the Arena, Piazza delle Erbe & lunch', places: ['Verona Arena, Italy', 'Piazza delle Erbe, Verona'] },
-      { kind: 'travel', mode: 'train', route: { from: 'Verona', to: 'Varenna-Esino', via: 'Milano Centrale' }, duration: '~3h', price: '€35 pp from Bolzano' },
+      { kind: 'activity', lead: 'Check into Varenna lakefront hotel', detail: 'Hero splurge stay (2N) — slow lakefront balcony afternoon after 6 days of hiking', places: ['Varenna, Lake Como'] },
     ],
     evening: [
-      { kind: 'activity', lead: 'Varenna waterfront sunset', detail: 'Passeggiata degli Innamorati & Castello di Vezio', places: ['Varenna, Lake Como'] },
+      { kind: 'activity', lead: 'Varenna waterfront sunset & dinner', detail: 'Passeggiata degli Innamorati, lakeside aperitivo & Castello di Vezio views', places: ['Varenna, Lake Como'] },
     ],
-    tip: 'Verona sits directly on your rail line from Bolzano to Milan, so there is no detour. Switch plans above if you prefer going straight to Lake Como.',
+    tip: 'Going straight to Varenna maximizes your lakefront boutique stay. Switch plans above if you want a 3-hour lunch & Arena walk in Verona on the way.',
   },
   {
     day: 13, date: '23 Jul', stopId: 'como', legTo: null, isMove: false,
-    title: 'Villa del Balbianello & Bellagio',
+    title: 'Lake Como wooden boat, Balbianello & Bellagio',
     morning: [
-      { kind: 'travel', mode: 'ferry', route: { label: 'Mid-Lake Ferry Day Pass' }, price: '~€18 pp' },
-      { kind: 'activity', lead: 'Morning ferry to Lenno', detail: 'Villa del Balbianello gardens & villa (pre-book ahead)', places: ['Villa del Balbianello, Lenno'] },
+      { kind: 'travel', mode: 'ferry', route: { label: 'Classic wooden boat tour + Mid-Lake ferry' }, price: '~€95 pp boat + €18 ferry' },
+      { kind: 'activity', lead: 'Villa del Balbianello (Lenno)', detail: 'Iconic lakeside gardens & villa (pre-book 30d ahead)', places: ['Villa del Balbianello, Lenno'] },
     ],
     afternoon: [
-      { kind: 'activity', lead: 'Ferry across to Bellagio', detail: 'Villa Melzi gardens, lakeside lanes & lunch', places: ['Bellagio, Lake Como'] },
+      { kind: 'activity', lead: 'Classic wooden boat cruise & Bellagio', detail: 'Glide past historic lakefront villas, then Villa Melzi gardens & lakeside lunch', places: ['Bellagio, Lake Como'] },
     ],
     evening: [
-      { kind: 'activity', lead: 'Return ferry to Varenna', detail: 'Golden-hour waterfront aperitivo', places: ['Villa Monastero, Varenna'] },
+      { kind: 'activity', lead: 'Return to Varenna', detail: 'Golden-hour waterfront aperitivo & romantic lakeside dinner', places: ['Villa Monastero, Varenna'] },
     ],
     tip: 'Villa del Balbianello is usually closed on Mondays and Wednesdays. Book 30 days ahead.',
   },
@@ -224,7 +222,7 @@ export const DAYS: DayPlan[] = [
       { kind: 'activity', lead: 'Matterhorn Gotthard Bahn', detail: 'Scenic climb into car-free Zermatt', places: ['Zermatt Railway Station'] },
     ],
     evening: [
-      { kind: 'activity', lead: 'Check into Matterhorn-view studio', detail: 'Stock up at Migros/Coop & stroll Bahnhofstrasse', places: ['Kirchbrücke Matterhorn Viewpoint, Zermatt'] },
+      { kind: 'activity', lead: 'Check into Zermatt base', detail: 'Grab bakery/Coop breakfast staples & stroll Bahnhofstrasse', places: ['Kirchbrücke Matterhorn Viewpoint, Zermatt'] },
     ],
     tip: 'Skipping St. Moritz saves a 1-night hotel move and ~S$280 in panoramic seat reservations.',
   },
@@ -239,20 +237,21 @@ export const DAYS: DayPlan[] = [
       { kind: 'activity', lead: 'Hike down to Riffelsee', detail: 'Iconic Matterhorn lake reflection, then ride back down', places: ['Riffelsee, Zermatt'] },
     ],
     evening: [
-      { kind: 'activity', lead: 'Dinner with Matterhorn views', detail: 'Cook in or splurge on Swiss fondue' },
+      { kind: 'activity', lead: 'Swiss fondue dinner', detail: 'Celebrate your Matterhorn day with traditional cheese fondue & Valais wine' },
     ],
     tip: 'Check live Matterhorn webcams at 07:00 before heading up.',
   },
   {
     day: 16, date: '26 Jul', stopId: 'zermatt', legTo: null, isMove: false,
-    title: '5-Lakes Walk & old Zermatt',
+    title: '5-Lakes Walk & Findeln Matterhorn lunch',
     morning: [
       { kind: 'travel', mode: 'cablecar', route: { from: 'Zermatt', to: 'Blauherd', via: 'Sunnegga' }, service: 'Funicular, then lift', price: 'CHF 30 with Half Fare' },
       { kind: 'activity', lead: 'Five Lakes Trail (5-Seenweg)', detail: 'Easy 2.5-hr walk from Blauherd', places: ['Blauherd, Zermatt'] },
       { kind: 'activity', lead: 'Stellisee reflection stop', detail: 'Best morning mirror shot of the Matterhorn', places: ['Stellisee, Zermatt'] },
     ],
     afternoon: [
-      { kind: 'activity', lead: 'Historic wooden Hinterdorf', detail: 'Relax in old village lanes or visit Gorner Gorge' },
+      { kind: 'activity', lead: 'Findeln alpine lunch (Chez Vrony / Findlerhof)', detail: 'Honeymoon terrace lunch facing the Matterhorn right off the trail' },
+      { kind: 'activity', lead: 'Historic wooden Hinterdorf', detail: 'Easy stroll through old village lanes or Gorner Gorge' },
     ],
     evening: [
       { kind: 'activity', lead: 'Final evening in Zermatt', detail: 'Easy pace before tomorrow’s move to Lauterbrunnen' },
@@ -270,7 +269,7 @@ export const DAYS: DayPlan[] = [
       { kind: 'activity', lead: 'Staubbach & Trümmelbach Falls', detail: 'Easy valley walk right from the village', places: ['Staubbach Falls, Lauterbrunnen', 'Trümmelbach Falls, Lauterbrunnen'] },
     ],
     evening: [
-      { kind: 'activity', lead: 'Lauterbrunnen Coop run', detail: 'Stock up for 3 days of mountain picnics & dinners' },
+      { kind: 'activity', lead: 'Lauterbrunnen bakery & Coop run', detail: 'Pick up breakfast & trail picnic staples, then grab a relaxed Swiss dinner' },
     ],
     tip: '3 nights in one base eliminates all remaining hotel moves before your flight home.',
   },
@@ -313,7 +312,7 @@ export const DAYS: DayPlan[] = [
     ],
     afternoon: [
       { kind: 'activity', lead: 'VAT refunds & duty-free', detail: 'Swiss & EU stamps, last Swiss chocolate', places: ['Zurich Airport, Switzerland'] },
-      { kind: 'activity', time: '13:30', lead: 'Departure to Singapore', detail: 'Direct flight home' },
+      { kind: 'activity', time: '13:30', lead: 'Departure to Singapore (Cathay Pacific)', detail: 'ZRH 13:30 → HKG 06:55–08:00 → 11:45 SIN' },
     ],
     evening: [
       { kind: 'activity', lead: 'Safe flight home!', detail: '20 days across Italy & Switzerland complete' },

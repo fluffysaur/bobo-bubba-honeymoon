@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { DAYS } from '../data/days';
 import { STOPS } from '../data/stops';
+import { useDaySwipe } from '../hooks/useDaySwipe';
 import { getEffectiveDay } from '../lib/itinerary';
 import { getRegionTheme } from '../lib/region';
 import type { DayPlan, DaySelection, Stop, SwapOptions, TabId } from '../types/itinerary';
 import { DayDetailCard } from './DayDetailCard';
+import { DayPill } from './DayPill';
 import { RouteMap } from './RouteMap';
 
 interface RouteTabProps {
@@ -48,10 +50,12 @@ export function RouteTab({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  useEffect(() => {
+  // Every day change starts at the top, animating from the matching side.
+  useLayoutEffect(() => {
     if (selection.day !== prevDayNumRef.current) {
       setDirection(selection.day >= prevDayNumRef.current ? 'next' : 'prev');
       prevDayNumRef.current = selection.day;
+      window.scrollTo(0, 0);
     }
   }, [selection.day]);
 
@@ -100,6 +104,14 @@ export function RouteTab({
     onSelectDay({ day: dayNum, shouldFly: true, openPop: true });
     setStopSheetOpen(false);
   }
+
+  const swipe = useDaySwipe({
+    day: current.day,
+    hasPrev: Boolean(prevDay),
+    hasNext: Boolean(nextDay),
+    onPrev: () => handlePickDay(current.day - 1),
+    onNext: () => handlePickDay(current.day + 1),
+  });
 
   const isRouteSectionActive = activeTab === 'plan';
   const isMapVisible =
@@ -246,7 +258,11 @@ export function RouteTab({
         </aside>
 
         {/* Center Airy Editorial Day Reading Column */}
-        <div className="lg:col-span-5 px-5 lg:px-0 pt-5 lg:pt-0">
+        <div
+          ref={swipe.ref}
+          {...swipe.handlers}
+          className="lg:col-span-5 px-5 lg:px-0 pt-5 lg:pt-0 pb-16 lg:pb-0 touch-pan-y touch-pinch-zoom lg:touch-auto"
+        >
           <DayDetailCard
             day={current}
             activeStop={activeStop}
@@ -314,6 +330,7 @@ export function RouteTab({
                 activeStop={activeStop}
                 currentDay={current}
                 isVisible={isMapVisible}
+                focusStopOnShow={!isDesktop}
                 onSelectDay={sel => {
                   onSelectDay(sel);
                 }}
@@ -323,6 +340,12 @@ export function RouteTab({
           </div>
         </div>
       </div>
+
+      <DayPill
+        day={current}
+        isActive={isRouteSectionActive}
+        onPickDay={handlePickDay}
+      />
 
       {/* Mobile Stop Picker Spring Bottom Sheet */}
       {stopSheetOpen && (

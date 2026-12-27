@@ -24,8 +24,10 @@ export function Header({
           <h1 className="font-serif-editorial text-[26px] leading-none tracking-tight text-[#1C1917]">
             Italy × Switzerland
           </h1>
-          <span className="text-xs font-medium text-[#8A817C]">
-            11–30 Jul · 20 Days · 19 Nights
+          <span className="fact-row text-xs font-medium text-[#8A817C]">
+            <span>11–30 Jul</span>
+            <span>20 days</span>
+            <span>19 nights</span>
           </span>
         </div>
 

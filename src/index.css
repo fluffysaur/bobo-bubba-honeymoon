@@ -151,6 +151,28 @@ body {
   animation: backdropFadeIn 220ms ease both;
 }
 
+.photo-viewer::backdrop {
+  background: rgba(28, 25, 23, 0.55);
+}
+
+/* Stop the page scrolling behind an open photo viewer. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Inline facts separated by hairlines instead of typed dots. */
+.fact-row {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.fact-row > * + * {
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid #D6CFC5;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-day-next,
   .anim-day-prev,

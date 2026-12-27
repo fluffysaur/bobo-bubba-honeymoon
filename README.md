@@ -1,4 +1,4 @@
-# Italy × Switzerland 21-Day Route Planner (11–31 Jul 2027)
+# Italy × Switzerland 20-Day Route Planner (11–30 Jul 2027)
 
 Static Vite + React + TypeScript + Tailwind CSS app featuring an interactive Leaflet map with road/rail routing, day-by-day schedule, Google Maps links, Swiss rail pass comparator, and SGD budget estimator.
 

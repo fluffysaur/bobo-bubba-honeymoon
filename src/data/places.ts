@@ -20,7 +20,7 @@ export const PLACE_PHOTOS: Record<string, PlacePhotoMeta> = {
   'Monterosso al Mare': { img: '/images/places/monterosso.jpg', label: 'Monterosso al Mare' },
   'Levanto, Italy': { img: '/images/places/levanto.jpg', label: 'Levanto' },
   'Vernazza, Italy': { img: '/images/places/vernazza.jpg', label: 'Vernazza' },
-  'Nessun Dorma, Manarola': { img: '/images/places/manarola.jpg', label: 'Nessun Dorma · Manarola' },
+  'Nessun Dorma, Manarola': { img: '/images/places/manarola.jpg', label: 'Nessun Dorma, Manarola' },
   'Riomaggiore, Italy': { img: '/images/places/riomaggiore.jpg', label: 'Riomaggiore' },
   'Bolzano Railway Station': { img: '/images/places/bolzano.jpg', label: 'Bolzano' },
   'Lago di Carezza': { img: '/images/places/lago-di-carezza.jpg', label: 'Lago di Carezza' },
@@ -55,10 +55,10 @@ export const PLACE_PHOTOS: Record<string, PlacePhotoMeta> = {
   'Trümmelbach Falls, Lauterbrunnen': { img: '/images/places/trummelbach-falls.jpg', label: 'Trümmelbach Falls' },
   'Mürren, Switzerland': { img: '/images/places/murren.jpg', label: 'Mürren' },
   'Gimmelwald, Switzerland': { img: '/images/places/gimmelwald.jpg', label: 'Gimmelwald' },
-  'Bönigen, Lake Brienz': { img: '/images/places/bonigen.jpg', label: 'Lake Brienz · Bönigen' },
-  'Schilthorn Piz Gloria, Switzerland': { img: '/images/places/schilthorn.jpg', label: 'Schilthorn · Piz Gloria' },
+  'Bönigen, Lake Brienz': { img: '/images/places/bonigen.jpg', label: 'Bönigen, Lake Brienz' },
+  'Schilthorn Piz Gloria, Switzerland': { img: '/images/places/schilthorn.jpg', label: 'Schilthorn Piz Gloria' },
   'Jungfraujoch, Switzerland': { img: '/images/places/jungfraujoch.jpg', label: 'Jungfraujoch' },
-  'Iseltwald, Lake Brienz': { img: '/images/places/iseltwald.jpg', label: 'Iseltwald · Lake Brienz' },
+  'Iseltwald, Lake Brienz': { img: '/images/places/iseltwald.jpg', label: 'Iseltwald, Lake Brienz' },
   'Zurich Airport, Switzerland': { img: '/images/places/zurich-airport.jpg', label: 'Zurich Airport (ZRH)' },
 };
 

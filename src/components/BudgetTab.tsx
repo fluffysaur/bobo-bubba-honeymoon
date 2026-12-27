@@ -100,8 +100,9 @@ export function BudgetTab({
         <div className="lg:col-span-7 card-editorial p-5 sm:p-6 space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-3 pb-5 border-b border-[#EFEAE2]">
             <div>
-              <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8A817C]">
-                All-In Estimate · {paxLabel}
+              <div className="fact-row text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8A817C]">
+                <span>All-In Estimate</span>
+                <span>{paxLabel}</span>
               </div>
               <div className="font-serif-editorial text-[40px] leading-none text-[#1C1917] mt-1.5">
                 S${total.toLocaleString()}
@@ -114,7 +115,8 @@ export function BudgetTab({
             </div>
             <div className="text-xs text-[#8A817C] text-right">
               <div>Incl. S${flightsSgd.toLocaleString()} flights</div>
-              <div>€1 = S$1.50 · CHF 1 = S$1.62</div>
+              <div>€1 = S$1.50</div>
+              <div>CHF 1 = S$1.62</div>
             </div>
           </div>
 

@@ -1,12 +1,14 @@
+import { ChevronDown, Map as MapIcon } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { DAYS } from '../data/days';
 import { STOPS } from '../data/stops';
 import { useDaySwipe } from '../hooks/useDaySwipe';
-import { getEffectiveDay } from '../lib/itinerary';
+import { formatNights, getEffectiveDay } from '../lib/itinerary';
 import { getRegionTheme } from '../lib/region';
 import type { DayPlan, DaySelection, Stop, SwapOptions, TabId } from '../types/itinerary';
 import { DayDetailCard } from './DayDetailCard';
 import { DayPill } from './DayPill';
+import { NightsBadge } from './RouteLabel';
 import { RouteMap } from './RouteMap';
 
 interface RouteTabProps {
@@ -78,6 +80,7 @@ export function RouteTab({
   useEffect(() => {
     if (activeTab !== 'plan') return;
     function onKeyDown(e: KeyboardEvent) {
+      if (document.querySelector('dialog[open]')) return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
@@ -135,11 +138,9 @@ export function RouteTab({
             className="w-2 h-2 rounded-full shrink-0"
             style={{ backgroundColor: regionTheme.accent }}
           />
-          <span className="truncate">
-            {activeStop.short}
-            {activeStop.nights > 0 ? ` · ${activeStop.nights}N` : ''}
-          </span>
-          <span className="opacity-70 shrink-0">▾</span>
+          <span className="truncate">{activeStop.short}</span>
+          {activeStop.nights > 0 && <NightsBadge nights={activeStop.nights} />}
+          <ChevronDown aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
         </button>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -151,7 +152,7 @@ export function RouteTab({
             onClick={() => setMapSheetOpen(true)}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E7E1D8] text-[#1C1917] shadow-2xs active:scale-95 transition cursor-pointer"
           >
-            <span aria-hidden="true">🗺</span>
+            <MapIcon aria-hidden="true" className="w-3.5 h-3.5" />
             <span>Map</span>
           </button>
         </div>
@@ -201,9 +202,9 @@ export function RouteTab({
                       <div className="text-[13px] font-semibold text-[#1C1917] truncate">
                         {stop.short}
                       </div>
-                      <div className="text-[11px] text-[#8A817C] truncate">
-                        {stop.dates}
-                        {stop.nights > 0 ? ` · ${stop.nights}N` : ''}
+                      <div className="flex items-center gap-2 text-[11px] text-[#8A817C]">
+                        <span className="truncate">{stop.dates}</span>
+                        {stop.nights > 0 && <NightsBadge nights={stop.nights} />}
                       </div>
                     </div>
                     <span
@@ -236,9 +237,8 @@ export function RouteTab({
                                 : undefined
                             }
                           >
-                            <span className="truncate">
-                              D{d.day} · {d.title.split('·')[0].trim()}
-                            </span>
+                            <span className="shrink-0 w-6 font-semibold">D{d.day}</span>
+                            <span className="truncate flex-1">{d.title}</span>
                             <span
                               className={`text-[10px] shrink-0 ${
                                 isDayActive ? 'text-white/80' : 'text-[#8A817C]'
@@ -308,10 +308,11 @@ export function RouteTab({
               <div className="w-full flex items-center justify-between">
                 <div>
                   <div className="text-[15px] font-semibold text-[#1C1917]">
-                    {activeStop.name} · Route Map
+                    {activeStop.name} route map
                   </div>
-                  <div className="text-xs text-[#8A817C]">
-                    Day {current.day} · {current.date}
+                  <div className="fact-row text-xs text-[#8A817C]">
+                    <span>Day {current.day}</span>
+                    <span>{current.date}</span>
                   </div>
                 </div>
                 <button
@@ -363,7 +364,7 @@ export function RouteTab({
                   Jump to Stop
                 </h3>
                 <p className="text-xs text-[#8A817C] mt-1">
-                  11–30 Jul · 20 Days across Italy &amp; Switzerland
+                  11–30 Jul, 20 days across Italy &amp; Switzerland
                 </p>
               </div>
               <button
@@ -402,9 +403,9 @@ export function RouteTab({
                         <div className="text-[14px] font-semibold text-[#1C1917] truncate">
                           {stop.name}
                         </div>
-                        <div className="text-xs text-[#8A817C]">
-                          {stop.dates}
-                          {stop.nights > 0 ? ` · ${stop.nights} nights` : ' · Fly Out'}
+                        <div className="fact-row text-xs text-[#8A817C]">
+                          <span>{stop.dates}</span>
+                          <span>{stop.nights > 0 ? formatNights(stop.nights) : 'Fly out'}</span>
                         </div>
                       </div>
                       <span
@@ -437,7 +438,8 @@ export function RouteTab({
                                 : undefined
                             }
                           >
-                            D{d.day} · {d.date}
+                            <span className="font-semibold mr-1.5">D{d.day}</span>
+                            {d.date}
                           </button>
                         );
                       })}

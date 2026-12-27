@@ -65,10 +65,31 @@ export interface DayTrip {
   isRoad: boolean;
 }
 
-export interface BulletItem {
+export type TravelMode = 'train' | 'bus' | 'car' | 'ferry' | 'cablecar';
+
+export interface ActivityItem {
+  kind: 'activity';
+  /** Only real, fixed clock times (24h). Leave out when the time is flexible. */
+  time?: string;
   lead: string;
   detail?: string;
+  /** Keys of `PLACE_PHOTOS`; each also opens as a Google Maps search. */
+  places?: string[];
 }
+
+export interface TravelItem {
+  kind: 'travel';
+  time?: string;
+  mode: TravelMode;
+  /** A journey between two places, or a named pass or car used all day. */
+  route: { from: string; to: string; via?: string } | { label: string };
+  service?: string;
+  duration?: string;
+  price?: string;
+  note?: string;
+}
+
+export type TimelineItem = ActivityItem | TravelItem;
 
 export interface DayPlan {
   day: number;
@@ -77,18 +98,18 @@ export interface DayPlan {
   legTo: StopId | null;
   isMove: boolean;
   title: string;
-  transport: string;
-  morning: BulletItem[];
-  afternoon: BulletItem[];
-  evening: BulletItem[];
+  morning: TimelineItem[];
+  afternoon: TimelineItem[];
+  evening: TimelineItem[];
   tip: string;
-  places: string[];
 }
 
 export interface TransportLeg {
   day: string;
-  route: string;
-  mode: string;
+  /** Places in travel order, or a single name for a loop. */
+  route: string[];
+  mode: TravelMode;
+  service: string;
   duration: string;
   costEur: number;
   costChf: number;

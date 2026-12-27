@@ -17,7 +17,14 @@ export const CHF_TO_SGD = 1.62;
 export function loadChecklist(): ChecklistItem[] {
   try {
     const saved = localStorage.getItem(CHECKLIST_STORAGE_KEY);
-    if (saved) return JSON.parse(saved) as ChecklistItem[];
+    if (saved) {
+      // Ticks come from storage, wording from the app, so copy edits still show.
+      return (JSON.parse(saved) as ChecklistItem[]).map(item => ({
+        ...item,
+        ...CHECKLIST_DEFAULT.find(d => d.id === item.id),
+        done: item.done,
+      }));
+    }
   } catch {
     // Ignore storage read/parse errors and fall back to defaults.
   }

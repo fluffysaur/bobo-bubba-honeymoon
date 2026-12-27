@@ -18,6 +18,8 @@ interface RouteMapProps {
   activeStop: Stop;
   currentDay: DayPlan;
   isVisible: boolean;
+  /** Centre on the selected day's stop each time the map is shown. */
+  focusStopOnShow: boolean;
   onSelectDay: (selection: DaySelection) => void;
   onSwitchToPlan: () => void;
 }
@@ -35,11 +37,18 @@ function getSegmentPoints(seg: RouteSegment): LatLngTuple[] {
   return [[fromStop.lat, fromStop.lng], ...(seg.via || []), [toStop.lat, toStop.lng]];
 }
 
+function hasSize(map: L.Map): boolean {
+  const { clientWidth, clientHeight } = map.getContainer();
+  const known = map.getSize();
+  return clientWidth > 0 && clientHeight > 0 && known.x > 0 && known.y > 0;
+}
+
 export function RouteMap({
   selection,
   activeStop,
   currentDay,
   isVisible,
+  focusStopOnShow,
   onSelectDay,
   onSwitchToPlan,
 }: RouteMapProps) {
@@ -50,6 +59,9 @@ export function RouteMap({
   const dayTripLayerRef = useRef<L.LayerGroup | null>(null);
   const highlightLineRef = useRef<L.Polyline | null>(null);
   const onSelectDayRef = useRef(onSelectDay);
+  const selectionRef = useRef(selection);
+  // Set when a view change was skipped because the map had no size.
+  const needsFocusRef = useRef(false);
   const [showDayTrips, setShowDayTrips] = useState(true);
 
   const regionTheme = getRegionTheme(activeStop.id);
@@ -57,6 +69,10 @@ export function RouteMap({
   useEffect(() => {
     onSelectDayRef.current = onSelectDay;
   }, [onSelectDay]);
+
+  useEffect(() => {
+    selectionRef.current = selection;
+  }, [selection]);
 
   useEffect(() => {
     const container = mapContainerRef.current;
@@ -194,8 +210,12 @@ export function RouteMap({
     });
     markersByIdRef.current = markersById;
 
-    const bounds = L.latLngBounds(STOPS.map(s => [s.lat, s.lng] as LatLngTuple));
-    map.fitBounds(bounds, { padding: [36, 36] });
+    if (hasSize(map)) {
+      const bounds = L.latLngBounds(STOPS.map(s => [s.lat, s.lng] as LatLngTuple));
+      map.fitBounds(bounds, { padding: [36, 36] });
+    } else {
+      needsFocusRef.current = true;
+    }
 
     return () => {
       disposed = true;
@@ -223,10 +243,19 @@ export function RouteMap({
   useEffect(() => {
     if (!isVisible) return;
     const timer = window.setTimeout(() => {
-      mapRef.current?.invalidateSize();
+      const map = mapRef.current;
+      if (!map) return;
+      map.invalidateSize();
+      if (!hasSize(map) || !(focusStopOnShow || needsFocusRef.current)) return;
+      needsFocusRef.current = false;
+      const dayObj = DAYS.find(d => d.day === selectionRef.current.day);
+      const stop = STOPS.find(s => s.id === dayObj?.stopId);
+      if (!stop) return;
+      map.setView([stop.lat, stop.lng], 8, { animate: false });
+      markersByIdRef.current[stop.id]?.openPopup();
     }, 60);
     return () => window.clearTimeout(timer);
-  }, [isVisible]);
+  }, [isVisible, focusStopOnShow]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -263,6 +292,12 @@ export function RouteMap({
       }
     }
 
+    // Leaflet throws on NaN coordinates if it animates a hidden, zero-size map,
+    // which would unmount the whole app. Catch up when the map is next shown.
+    if (!hasSize(map)) {
+      needsFocusRef.current = true;
+      return;
+    }
     if (selection.shouldFly) {
       map.flyTo([stop.lat, stop.lng], 8, { duration: 0.65 });
     }

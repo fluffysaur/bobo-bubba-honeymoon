@@ -146,7 +146,10 @@ export function DayDetailCard({
     >
       {/* Place-Photos-First Horizontal Carousel */}
       {day.places.length > 0 ? (
-        <div className="flex items-stretch gap-3 overflow-x-auto no-scrollbar -mx-5 px-5 lg:mx-0 lg:px-0 pb-1">
+        <div
+          data-no-swipe
+          className="flex items-stretch gap-3 overflow-x-auto no-scrollbar -mx-5 px-5 lg:mx-0 lg:px-0 pb-1"
+        >
           {day.places.map((place, idx) => (
             <PlacePhotoCard
               key={place}

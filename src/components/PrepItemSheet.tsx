@@ -215,7 +215,7 @@ export function PrepItemSheet({
                   type="text"
                   value={note}
                   onChange={e => setNote(e.target.value)}
-                  placeholder="e.g. For Ortisei spa or Rome churches"
+                  placeholder="e.g. For Cinque Terre swims or Rome churches"
                   className="w-full rounded-xl border border-[#E7E1D8] bg-white px-3.5 py-2.5 text-[13.5px] text-[#1C1917] placeholder:text-[#ABA39C] focus:outline-none focus:border-[#1C1917] transition"
                 />
               </div>

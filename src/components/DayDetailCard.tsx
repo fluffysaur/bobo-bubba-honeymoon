@@ -15,6 +15,7 @@ interface DayDetailCardProps {
   onNextDay: () => void;
   onToggleBologna: (checked: boolean) => void;
   onToggleVerona: (checked: boolean) => void;
+  onToggleGornergrat: (checked: boolean) => void;
   onToggleSchilthorn: (checked: boolean) => void;
 }
 
@@ -36,16 +37,17 @@ export function DayDetailCard({
   onNextDay,
   onToggleBologna,
   onToggleVerona,
+  onToggleGornergrat,
   onToggleSchilthorn,
 }: DayDetailCardProps) {
   const theme = getRegionTheme(day.stopId);
 
   const planChoices: Partial<Record<number, PlanChoice>> = {
     3: {
-      hint: 'Uffizi & Bologna saves ~S$225 for 2 (37m fast train)',
+      hint: 'Winery tour adds ~S$210 for 2',
       options: [
-        { label: 'Tuscany Winery', swapValue: false },
         { label: 'Uffizi & Bologna', swapValue: true },
+        { label: 'Tuscany Winery', swapValue: false },
       ],
       current: swaps.bologna,
       onChange: onToggleBologna,
@@ -59,8 +61,17 @@ export function DayDetailCard({
       current: swaps.verona,
       onChange: onToggleVerona,
     },
+    15: {
+      hint: 'Gornergrat adds ~S$200 for 2',
+      options: [
+        { label: 'Zmutt walk', swapValue: false },
+        { label: 'Gornergrat', swapValue: true },
+      ],
+      current: swaps.gornergrat,
+      onChange: onToggleGornergrat,
+    },
     19: {
-      hint: 'Schilthorn saves ~S$238 for 2',
+      hint: 'Schilthorn saves ~S$210 for 2',
       options: [
         { label: 'Schilthorn', swapValue: true },
         { label: 'Jungfraujoch', swapValue: false },

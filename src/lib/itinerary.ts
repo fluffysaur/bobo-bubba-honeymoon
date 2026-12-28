@@ -25,7 +25,7 @@ export function getEffectiveDay(day: DayPlan, swaps: SwapOptions): DayPlan {
       evening: [
         { kind: 'activity', lead: 'Bolognese dinner', detail: 'Tortellini in brodo or tagliatelle al ragù, then train back' },
       ],
-      tip: 'Switch plans above to return to the Tuscany Val d’Orcia & Chianti winery tour.',
+      tip: 'Switch plans above for the Tuscany Val d’Orcia & Chianti winery tour (adds ~S$210 for two).',
     };
   }
   if (day.day === 12 && swaps.verona) {
@@ -42,9 +42,23 @@ export function getEffectiveDay(day: DayPlan, swaps: SwapOptions): DayPlan {
         { kind: 'travel', mode: 'train', route: { from: 'Verona', to: 'Varenna-Esino', via: 'Milano Centrale' }, duration: '~3h', price: '€35 pp from Bolzano' },
       ],
       evening: [
-        { kind: 'activity', lead: 'Varenna waterfront sunset', detail: 'Check into your lakefront hotel & stroll Passeggiata degli Innamorati', places: ['Varenna, Lake Como'] },
+        { kind: 'activity', lead: 'Varenna waterfront sunset', detail: 'Check in & stroll Passeggiata degli Innamorati', places: ['Varenna, Lake Como'] },
       ],
-      tip: 'Verona sits directly on your rail line with no detour. Switch plans above to go straight to your Lake Como lakefront hotel.',
+      tip: 'Verona sits directly on your rail line with no detour. Switch plans above to go straight to Varenna.',
+    };
+  }
+  if (day.day === 15 && swaps.gornergrat) {
+    return {
+      ...day,
+      title: 'Gornergrat & Riffelsee reflection',
+      morning: [
+        { kind: 'travel', mode: 'train', route: { from: 'Zermatt', to: 'Gornergrat' }, service: 'Gornergrat Bahn cogwheel railway', price: 'CHF 66 with Half Fare' },
+        { kind: 'activity', lead: 'Gornergrat summit (3,089m)', detail: 'Panorama of 29 four-thousand-meter peaks', places: ['Gornergrat, Zermatt'] },
+      ],
+      afternoon: [
+        { kind: 'activity', lead: 'Hike down to Riffelsee', detail: 'Iconic Matterhorn lake reflection, then ride back down', places: ['Riffelsee, Zermatt'] },
+      ],
+      tip: 'Take the 12-minute shuttle up from Täsch early. Switch plans above for the free Zmutt walk instead.',
     };
   }
   if (day.day === 19 && !swaps.schilthorn) {
@@ -58,7 +72,7 @@ export function getEffectiveDay(day: DayPlan, swaps: SwapOptions): DayPlan {
       afternoon: [
         { kind: 'activity', lead: 'Lake Brienz cruise', detail: 'Head to Interlaken Ost for the turquoise lake', places: ['Iseltwald, Lake Brienz'] },
       ],
-      tip: 'Switch plans above to Schilthorn to save ~S$225 for two people.',
+      tip: 'Switch plans above to Schilthorn to save ~S$210 for two.',
     };
   }
   return day;

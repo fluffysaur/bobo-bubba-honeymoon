@@ -267,7 +267,7 @@ export const PACKING_DEFAULT: PackingItem[] = [
   {
     id: 'pbo15',
     name: 'Swim trunks',
-    note: 'Cinque Terre, Lake Como & Ortisei 4★ spa pool',
+    note: 'Cinque Terre & Lake Como swims',
     cat: 'swim',
     owner: 'bobo',
     qty: 2,
@@ -319,7 +319,7 @@ export const PACKING_DEFAULT: PackingItem[] = [
   {
     id: 'pbu3',
     name: 'Smart-casual honeymoon dinner outfits',
-    note: 'For Ortisei half-board, Lake Como boat & Findeln lunch',
+    note: 'For nicer dinners & Findeln lunch',
     cat: 'clothes',
     owner: 'bubba',
     qty: 2,
@@ -435,7 +435,7 @@ export const PACKING_DEFAULT: PackingItem[] = [
   {
     id: 'pbu17',
     name: 'Swimwear',
-    note: 'Cinque Terre, Lake Como & Ortisei 4★ spa pool',
+    note: 'Cinque Terre & Lake Como swims',
     cat: 'swim',
     owner: 'bubba',
     qty: 2,

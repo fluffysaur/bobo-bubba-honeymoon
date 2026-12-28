@@ -54,6 +54,34 @@ function calcPercent(done: number, total: number): number {
   return total > 0 ? Math.round((done / total) * 100) : 0;
 }
 
+const BOOK_BY_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+});
+
+function formatBookBy(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  return BOOK_BY_FORMAT.format(new Date(y, m - 1, d));
+}
+
+function isOverdue(iso: string): boolean {
+  const [y, m, d] = iso.split('-').map(Number);
+  const end = new Date(y, m - 1, d, 23, 59, 59);
+  return end.getTime() < Date.now();
+}
+
+/** Dated items first by book-by date; undated (user-added) keep their order at the end. */
+function sortByBookBy(items: ChecklistItem[]): ChecklistItem[] {
+  return items
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => {
+      const ad = a.item.bookBy ?? '9999';
+      const bd = b.item.bookBy ?? '9999';
+      return ad === bd ? a.index - b.index : ad < bd ? -1 : 1;
+    })
+    .map(entry => entry.item);
+}
+
 export function PrepTab({
   view,
   onChangeView,
@@ -77,6 +105,7 @@ export function PrepTab({
     () => todos.filter(item => item.done).length,
     [todos],
   );
+  const sortedTodos = useMemo(() => sortByBookBy(todos), [todos]);
 
   const packingStats = useMemo(() => {
     const stats: Record<PackingOwner, { done: number; total: number }> = {
@@ -294,7 +323,7 @@ export function PrepTab({
           </div>
         ) : (
           <div className="divide-y divide-[#F1ECE4]">
-            {todos.map(item => (
+            {sortedTodos.map(item => (
               <div
                 key={item.id}
                 className="py-3 flex items-start gap-3"
@@ -325,13 +354,28 @@ export function PrepTab({
                 <button
                   type="button"
                   onClick={() => setSheet({ kind: 'todo-edit', item })}
-                  className={`flex-1 min-w-0 text-left text-[14px] leading-[1.4] break-words cursor-pointer transition ${
-                    item.done
-                      ? 'line-through text-[#ABA39C]'
-                      : 'text-[#1C1917] hover:text-[#57534E]'
-                  }`}
+                  className="flex-1 min-w-0 text-left cursor-pointer group"
                 >
-                  {item.text}
+                  <span
+                    className={`block text-[14px] leading-[1.4] break-words transition ${
+                      item.done
+                        ? 'line-through text-[#ABA39C]'
+                        : 'text-[#1C1917] group-hover:text-[#57534E]'
+                    }`}
+                  >
+                    {item.text}
+                  </span>
+                  {item.bookBy && (
+                    <span
+                      className={`block text-[12px] mt-0.5 tabular-nums ${
+                        !item.done && isOverdue(item.bookBy)
+                          ? 'text-[#9A6318]'
+                          : 'text-[#8A817C]'
+                      }`}
+                    >
+                      Book by {formatBookBy(item.bookBy)}
+                    </span>
+                  )}
                 </button>
               </div>
             ))}

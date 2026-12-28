@@ -3,6 +3,7 @@ import Chart from 'chart.js/auto';
 
 export interface BudgetChartCategory {
   label: string;
+  note?: string;
   val: number;
   color: string;
 }

@@ -24,7 +24,7 @@ const EXCURSION_ITEMS: Array<{
   {
     key: 'schilthorn',
     label: 'Schilthorn / Piz Gloria (Mürren)',
-    priceLabel: 'CHF 108 full',
+    priceLabel: 'CHF 115 full',
   },
   {
     key: 'jungfrau',

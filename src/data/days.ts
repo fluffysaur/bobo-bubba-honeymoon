@@ -27,13 +27,12 @@ export const DAYS: DayPlan[] = [
     ],
     afternoon: [
       { kind: 'activity', lead: 'Duomo & Ponte Vecchio', detail: 'Drop bags in Oltrarno / Centro and walk the historic core', places: ['Duomo di Firenze'] },
-      { kind: 'activity', time: '17:00', lead: 'Accademia Gallery', detail: 'Quieter late slot for Michelangelo’s David' },
     ],
     evening: [
       { kind: 'activity', lead: 'Piazzale Michelangelo sunset', detail: 'Golden-hour aperitivo overlooking Florence', places: ['Piazzale Michelangelo, Florence'] },
       { kind: 'activity', lead: 'Bistecca alla fiorentina', detail: 'Classic Florentine dinner nearby' },
     ],
-    tip: 'Doing Florence city highlights today frees up all of Day 3 for your Tuscany day trip.',
+    tip: 'The Accademia is closed on Mondays, so David waits for Wednesday morning before your train to the coast.',
   },
   {
     day: 3, date: '13 Jul', stopId: 'florence', legTo: null, isMove: false,
@@ -49,12 +48,13 @@ export const DAYS: DayPlan[] = [
     evening: [
       { kind: 'activity', lead: 'Return to Florence', detail: 'Relaxed dinner in Oltrarno / Santo Spirito' },
     ],
-    tip: 'Switch plans above to Uffizi & Bologna if you prefer a foodie city afternoon instead (saves ~S$225 for two).',
+    tip: 'Switch plans above to Uffizi & Bologna to save ~S$210 for two.',
   },
   {
     day: 4, date: '14 Jul', stopId: 'cinqueterre', legTo: 'cinqueterre', isMove: true,
     title: 'Florence to Cinque Terre via Pisa',
     morning: [
+      { kind: 'activity', time: '08:15', lead: 'Accademia Gallery', detail: 'First entry for Michelangelo’s David, then collect bags' },
       { kind: 'travel', mode: 'train', route: { from: 'Florence', to: 'Cinque Terre', via: 'Pisa & La Spezia' }, service: 'Trenitalia Regional', duration: '~2h 30m', price: '€18–26 pp', note: 'Store luggage at Pisa Centrale station' },
       { kind: 'activity', lead: '2h Leaning Tower stopover', detail: 'Walk Piazza dei Miracoli without detouring', places: ['Leaning Tower of Pisa'] },
     ],
@@ -71,7 +71,7 @@ export const DAYS: DayPlan[] = [
     day: 5, date: '15 Jul', stopId: 'cinqueterre', legTo: null, isMove: false,
     title: 'Cinque Terre coastal trail & Manarola',
     morning: [
-      { kind: 'travel', mode: 'train', route: { label: 'Cinque Terre Treno MS Card' }, service: 'Village trains, plus ferry', price: '~€32.50 per day' },
+      { kind: 'travel', mode: 'train', route: { label: 'Cinque Terre Treno MS Card' }, service: 'Village trains, plus ferry', price: '~€35 per day' },
       { kind: 'activity', time: '07:30', lead: 'Sentiero Azzurro hike', detail: 'Monterosso to Vernazza before midday heat' },
       { kind: 'activity', lead: 'Vernazza harbor break', detail: 'Coffee & focaccia by the water', places: ['Vernazza, Italy'] },
     ],
@@ -91,36 +91,36 @@ export const DAYS: DayPlan[] = [
       { kind: 'travel', mode: 'train', route: { from: 'Cinque Terre', to: 'Bolzano', via: 'Milan & Verona' }, duration: '~5h 45m', price: '€55 pp', note: 'Take an early train north' },
     ],
     afternoon: [
-      { kind: 'activity', lead: 'Pick up 6-day automatic car', detail: 'Automatic w/ full CDW at Bolzano station (~€490 total incl. fuel/tolls)', places: ['Bolzano Railway Station'] },
-      { kind: 'travel', mode: 'car', route: { from: 'Bolzano', to: 'Cortina / Dobbiaco' }, service: 'Great Dolomites Road', duration: '2h 15m' },
+      { kind: 'activity', lead: 'Pick up 6-day automatic car', detail: 'Automatic w/ full CDW at Bolzano station (~€770 total incl. fuel)', places: ['Bolzano Railway Station'] },
+      { kind: 'travel', mode: 'car', route: { from: 'Bolzano', to: 'Dobbiaco', via: 'Cortina' }, service: 'Great Dolomites Road', duration: '~2h 45m' },
       { kind: 'activity', lead: 'Lago di Carezza', detail: 'On the scenic drive east', places: ['Lago di Carezza'] },
     ],
     evening: [
-      { kind: 'activity', lead: 'Check into East Dolomites', detail: 'Settle in & enjoy a hearty South Tyrolean dinner out', places: ["Cortina d'Ampezzo, Italy"] },
+      { kind: 'activity', lead: 'Check into Dobbiaco', detail: 'Settle in & enjoy a hearty South Tyrolean dinner out', places: ['Dobbiaco, Italy'] },
     ],
-    tip: 'Bring your International Driving Permit (IDP) for Bolzano pickup.',
+    tip: 'Bring your International Driving Permit (IDP) for Bolzano pickup. Dobbiaco is about 20 minutes from Braies and the Tre Cime toll road.',
   },
   {
     day: 7, date: '17 Jul', stopId: 'cortina', legTo: null, isMove: false,
     title: 'Lago di Braies & Tre Cime di Lavaredo',
     morning: [
-      { kind: 'activity', time: '07:00', lead: 'Leave for Lago di Braies', detail: 'Arrive before 09:00 access controls' },
+      { kind: 'activity', time: '07:00', lead: 'Drive to Lago di Braies', detail: 'Arrive before 09:00 access controls' },
       { kind: 'activity', lead: '1-hr emerald lake loop', detail: 'Quiet reflections before tour buses', places: ['Lago di Braies, Italy'] },
     ],
     afternoon: [
-      { kind: 'travel', mode: 'car', route: { from: 'Lago di Braies', to: 'Rifugio Auronzo' }, service: 'Tre Cime toll road', price: '~€30–40 toll' },
+      { kind: 'travel', mode: 'car', route: { from: 'Lago di Braies', to: 'Rifugio Auronzo' }, service: 'Tre Cime toll road', price: '€40 per car' },
       { kind: 'activity', lead: '10 km Tre Cime loop hike', detail: 'Classic Dolomites amphitheater views from Rifugio Auronzo', places: ['Tre Cime di Lavaredo', 'Rifugio Auronzo, Tre Cime'] },
     ],
     evening: [
       { kind: 'activity', lead: 'South Tyrolean dinner', detail: 'Casunziei, speck & mountain wine after a big hiking day' },
     ],
-    tip: 'Pre-book Lago di Braies parking and the Tre Cime toll slot online as soon as summer dates open.',
+    tip: 'The Tre Cime toll slot is online only, about 30 days ahead. Braies parking may not need a booking before 09:00.',
   },
   {
     day: 8, date: '18 Jul', stopId: 'cortina', legTo: null, isMove: false,
     title: 'Lago di Sorapis or Cinque Torri',
     morning: [
-      { kind: 'travel', mode: 'car', route: { label: 'Rental car to the trailhead' }, duration: '20–25m' },
+      { kind: 'travel', mode: 'car', route: { from: 'Dobbiaco', to: 'Passo Tre Croci' }, duration: '~40m' },
       { kind: 'activity', time: '07:30', lead: 'Lago di Sorapis hike', detail: '12 km round trip to milky-turquoise glacial lake', places: ['Lago di Sorapis, Italy'] },
       { kind: 'activity', lead: 'Easier option: Cinque Torri', detail: 'Chairlift (€25 pp) + WWI open-air museum', places: ['Cinque Torri, Cortina'] },
     ],
@@ -136,15 +136,15 @@ export const DAYS: DayPlan[] = [
     day: 9, date: '19 Jul', stopId: 'ortisei', legTo: 'ortisei', isMove: true,
     title: 'Over Passo Giau & Passo Gardena to Ortisei',
     morning: [
-      { kind: 'travel', mode: 'car', route: { from: 'Cortina', to: 'Ortisei', via: 'Passo Giau & Passo Gardena' }, service: 'Scenic drive across high passes', duration: '~2h 15m' },
+      { kind: 'travel', mode: 'car', route: { from: 'Dobbiaco', to: 'Ortisei', via: 'Passo Giau & Passo Gardena' }, service: 'Scenic drive across high passes', duration: '~2h 45m' },
       { kind: 'activity', lead: 'Passo Giau (2,236m)', detail: 'Panoramic photo stops along the hairpin climb', places: ['Passo Giau, Italy'] },
     ],
     afternoon: [
       { kind: 'activity', lead: 'Cross Alta Badia & Passo Gardena', detail: 'Drop into Val Gardena', places: ['Passo Gardena, Italy'] },
-      { kind: 'activity', lead: 'Check into Ortisei 4★ spa hotel', detail: 'Hero splurge stay (3N) with alpine wellness & half-board dinners' },
+      { kind: 'activity', lead: 'Check into Ortisei B&B', detail: '3 nights near the pedestrian center' },
     ],
     evening: [
-      { kind: 'activity', lead: 'Ortisei stroll & half-board dinner', detail: 'Pedestrian center walk, then a 4-course Ladin dinner at the hotel', places: ['Ortisei, Val Gardena'] },
+      { kind: 'activity', lead: 'Ortisei stroll & Ladin dinner', detail: 'Pedestrian center walk, then dinner at a local stube', places: ['Ortisei, Val Gardena'] },
     ],
     tip: 'Refuel in the valleys, because mountain pass petrol stations are rare.',
   },
@@ -160,7 +160,7 @@ export const DAYS: DayPlan[] = [
       { kind: 'activity', lead: 'Val di Funes viewpoints', detail: 'San Giovanni in Ranui & Santa Maddalena', places: ['Chiesa di San Giovanni in Ranui', 'Santa Maddalena, Val di Funes'] },
     ],
     evening: [
-      { kind: 'activity', lead: 'Spa soak & half-board dinner', detail: 'Heated infinity pool sunset & 4-course dinner included at your hotel' },
+      { kind: 'activity', lead: 'Val Gardena dinner', detail: 'Canederli, speck & mountain wine in town' },
     ],
     tip: 'Book Seceda cable car online for a timed slot and small early-bird discount.',
   },
@@ -172,10 +172,10 @@ export const DAYS: DayPlan[] = [
       { kind: 'activity', lead: 'Alpe di Siusi meadows', detail: 'Effortless walks across Europe’s largest alpine meadow', places: ['Alpe di Siusi, Italy'] },
     ],
     afternoon: [
-      { kind: 'activity', lead: 'Passo Sella & alpine spa afternoon', detail: 'Short scenic loop beneath Sassolungo, then unwind in the hotel sauna & pool', places: ['Passo Sella, Italy'] },
+      { kind: 'activity', lead: 'Passo Sella', detail: 'Short scenic loop beneath Sassolungo, then a slow afternoon in Ortisei', places: ['Passo Sella, Italy'] },
     ],
     evening: [
-      { kind: 'activity', lead: 'Final Ortisei half-board dinner', detail: 'Last gourmet mountain dinner & pack for Bolzano car drop-off' },
+      { kind: 'activity', lead: 'Final Ortisei dinner', detail: 'Last mountain dinner & pack for Bolzano car drop-off' },
     ],
     tip: 'Alpe di Siusi closes to private cars 09:00–17:00, so the Ortisei gondola is the stress-free way up.',
   },
@@ -188,64 +188,66 @@ export const DAYS: DayPlan[] = [
       { kind: 'travel', mode: 'train', route: { from: 'Bolzano', to: 'Varenna-Esino', via: 'Milano Centrale' }, duration: '~4h 30m', price: '€35 pp', note: 'The last stretch from Milan is 1h 04m on Trenord' },
     ],
     afternoon: [
-      { kind: 'activity', lead: 'Check into Varenna lakefront hotel', detail: 'Hero splurge stay (2N) — slow lakefront balcony afternoon after 6 days of hiking', places: ['Varenna, Lake Como'] },
+      { kind: 'activity', lead: 'Check into Varenna', detail: 'Slow lakeside afternoon after 6 days of hiking', places: ['Varenna, Lake Como'] },
     ],
     evening: [
       { kind: 'activity', lead: 'Varenna waterfront sunset & dinner', detail: 'Passeggiata degli Innamorati, lakeside aperitivo & Castello di Vezio views', places: ['Varenna, Lake Como'] },
     ],
-    tip: 'Going straight to Varenna maximizes your lakefront boutique stay. Switch plans above if you want a 3-hour lunch & Arena walk in Verona on the way.',
+    tip: 'Going straight to Varenna gives you a full lakeside afternoon. Switch plans above for a 3-hour lunch & Arena walk in Verona on the way.',
   },
   {
     day: 13, date: '23 Jul', stopId: 'como', legTo: null, isMove: false,
-    title: 'Lake Como wooden boat, Balbianello & Bellagio',
+    title: 'Lake Como ferry, Balbianello & Bellagio',
     morning: [
-      { kind: 'travel', mode: 'ferry', route: { label: 'Classic wooden boat tour + Mid-Lake ferry' }, price: '~€95 pp boat + €18 ferry' },
-      { kind: 'activity', lead: 'Villa del Balbianello (Lenno)', detail: 'Iconic lakeside gardens & villa (pre-book 30d ahead)', places: ['Villa del Balbianello, Lenno'] },
+      { kind: 'travel', mode: 'ferry', route: { label: 'Mid-lake ferry day pass' }, price: '~€20 pp' },
+      { kind: 'activity', lead: 'Villa del Balbianello (Lenno)', detail: 'Iconic lakeside gardens & villa (pre-booked)', places: ['Villa del Balbianello, Lenno'] },
     ],
     afternoon: [
-      { kind: 'activity', lead: 'Classic wooden boat cruise & Bellagio', detail: 'Glide past historic lakefront villas, then Villa Melzi gardens & lakeside lunch', places: ['Bellagio, Lake Como'] },
+      { kind: 'activity', lead: 'Bellagio by ferry', detail: 'Villa Melzi gardens & a lakeside lunch', places: ['Bellagio, Lake Como'] },
     ],
     evening: [
       { kind: 'activity', lead: 'Return to Varenna', detail: 'Golden-hour waterfront aperitivo & romantic lakeside dinner', places: ['Villa Monastero, Varenna'] },
     ],
-    tip: 'Villa del Balbianello is usually closed on Mondays and Wednesdays. Book 30 days ahead.',
+    tip: 'Villa del Balbianello is closed on Mondays and Wednesdays, so Friday works. Booking is required.',
   },
   {
     day: 14, date: '24 Jul', stopId: 'zermatt', legTo: 'zermatt', isMove: true,
     title: 'Lake Como to Zermatt via Brig',
     morning: [
-      { kind: 'travel', mode: 'train', route: { from: 'Varenna', to: 'Zermatt', via: 'Milano Centrale & Brig' }, service: 'Trenord, EuroCity, then MGB', duration: '~5h 15m', price: '~CHF 58 with Half Fare' },
+      { kind: 'travel', mode: 'train', route: { from: 'Varenna', to: 'Täsch', via: 'Milano Centrale & Brig' }, service: 'Trenord, EuroCity, then MGB', duration: '~5h', price: '~CHF 58 with Half Fare' },
       { kind: 'activity', lead: 'Lakeside train to Milan', detail: 'Morning Trenord to Milano Centrale' },
       { kind: 'activity', lead: 'EuroCity via Simplon Tunnel', detail: 'Cross into Switzerland at Brig' },
     ],
     afternoon: [
-      { kind: 'activity', lead: 'Matterhorn Gotthard Bahn', detail: 'Scenic climb into car-free Zermatt', places: ['Zermatt Railway Station'] },
+      { kind: 'activity', lead: 'Matterhorn Gotthard Bahn', detail: 'Scenic climb up the valley to Täsch' },
+      { kind: 'activity', lead: 'Check into Täsch', detail: '3 nights, 12 minutes by shuttle below car-free Zermatt' },
     ],
     evening: [
-      { kind: 'activity', lead: 'Check into Zermatt base', detail: 'Grab bakery/Coop breakfast staples & stroll Bahnhofstrasse', places: ['Kirchbrücke Matterhorn Viewpoint, Zermatt'] },
+      { kind: 'activity', lead: 'First Zermatt evening', detail: 'Shuttle up, stroll Bahnhofstrasse & grab Coop staples', places: ['Kirchbrücke Matterhorn Viewpoint, Zermatt'] },
     ],
     tip: 'Skipping St. Moritz saves a 1-night hotel move and ~S$280 in panoramic seat reservations.',
   },
   {
     day: 15, date: '25 Jul', stopId: 'zermatt', legTo: null, isMove: false,
-    title: 'Gornergrat & Riffelsee reflection',
+    title: 'Zmutt hamlet & Gorner Gorge',
     morning: [
-      { kind: 'travel', mode: 'train', route: { from: 'Zermatt', to: 'Gornergrat' }, service: 'Gornergrat Bahn cogwheel railway', price: 'CHF 66 with Half Fare' },
-      { kind: 'activity', lead: 'Gornergrat summit (3,089m)', detail: 'Panorama of 29 four-thousand-meter peaks', places: ['Gornergrat, Zermatt'] },
+      { kind: 'travel', mode: 'train', route: { from: 'Täsch', to: 'Zermatt' }, service: 'Matterhorn Terminal shuttle', duration: '12m', price: 'CHF 4.40 with Half Fare' },
+      { kind: 'activity', lead: 'Walk up to Zmutt', detail: 'Free 1.5-hr climb to an old larch-wood hamlet facing the Matterhorn' },
     ],
     afternoon: [
-      { kind: 'activity', lead: 'Hike down to Riffelsee', detail: 'Iconic Matterhorn lake reflection, then ride back down', places: ['Riffelsee, Zermatt'] },
+      { kind: 'activity', lead: 'Gorner Gorge', detail: 'Wooden walkways through the canyon, a few francs each' },
+      { kind: 'activity', lead: 'Kirchbrücke viewpoint', detail: 'Classic Matterhorn view over the river', places: ['Kirchbrücke Matterhorn Viewpoint, Zermatt'] },
     ],
     evening: [
       { kind: 'activity', lead: 'Swiss fondue dinner', detail: 'Celebrate your Matterhorn day with traditional cheese fondue & Valais wine' },
     ],
-    tip: 'Check live Matterhorn webcams at 07:00 before heading up.',
+    tip: 'Check the Matterhorn webcam at 07:00. Switch plans above for Gornergrat on the clearest morning.',
   },
   {
     day: 16, date: '26 Jul', stopId: 'zermatt', legTo: null, isMove: false,
     title: '5-Lakes Walk & Findeln Matterhorn lunch',
     morning: [
-      { kind: 'travel', mode: 'cablecar', route: { from: 'Zermatt', to: 'Blauherd', via: 'Sunnegga' }, service: 'Funicular, then lift', price: 'CHF 30 with Half Fare' },
+      { kind: 'travel', mode: 'cablecar', route: { from: 'Zermatt', to: 'Blauherd', via: 'Sunnegga' }, service: 'Funicular, then lift', price: 'CHF 19.50 one way with Half Fare' },
       { kind: 'activity', lead: 'Five Lakes Trail (5-Seenweg)', detail: 'Easy 2.5-hr walk from Blauherd', places: ['Blauherd, Zermatt'] },
       { kind: 'activity', lead: 'Stellisee reflection stop', detail: 'Best morning mirror shot of the Matterhorn', places: ['Stellisee, Zermatt'] },
     ],
@@ -262,7 +264,7 @@ export const DAYS: DayPlan[] = [
     day: 17, date: '27 Jul', stopId: 'lauterbrunnen', legTo: 'lauterbrunnen', isMove: true,
     title: 'Zermatt to Lauterbrunnen',
     morning: [
-      { kind: 'travel', mode: 'train', route: { from: 'Zermatt', to: 'Lauterbrunnen', via: 'Visp, Spiez & Interlaken Ost' }, service: 'SBB through the Lötschberg Base Tunnel', duration: '~2h 55m', price: 'CHF 36 with Half Fare' },
+      { kind: 'travel', mode: 'train', route: { from: 'Täsch', to: 'Lauterbrunnen', via: 'Visp, Spiez & Interlaken Ost' }, service: 'SBB through the Lötschberg Base Tunnel', duration: '~2h 45m', price: 'CHF 36 with Half Fare' },
     ],
     afternoon: [
       { kind: 'activity', lead: 'Check into waterfall-view base', detail: '3 nights in one place, so no more packing' },
@@ -293,7 +295,7 @@ export const DAYS: DayPlan[] = [
     day: 19, date: '29 Jul', stopId: 'lauterbrunnen', legTo: null, isMove: false,
     title: 'Schilthorn Piz Gloria & Lake Brienz',
     morning: [
-      { kind: 'travel', mode: 'cablecar', route: { from: 'Stechelberg', to: 'Schilthorn' }, price: 'CHF 54 with Half Fare' },
+      { kind: 'travel', mode: 'cablecar', route: { from: 'Stechelberg', to: 'Schilthorn' }, price: 'CHF 57.50 with Half Fare' },
       { kind: 'activity', lead: 'Schilthorn summit (2,970m)', detail: '360° views of the Eiger, Mönch & Jungfrau at half the cost of Jungfraujoch', places: ['Schilthorn Piz Gloria, Switzerland'] },
     ],
     afternoon: [

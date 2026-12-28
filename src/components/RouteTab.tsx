@@ -1,4 +1,5 @@
-import { ChevronDown, Map as MapIcon } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Map as MapIcon } from 'lucide-react';
+import { WANDERLOG_URL } from '../data/links';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { DAYS } from '../data/days';
 import { STOPS } from '../data/stops';
@@ -157,6 +158,15 @@ export function RouteTab({
             <MapIcon aria-hidden="true" className="w-3.5 h-3.5" />
             <span>Map</span>
           </button>
+          <a
+            href={WANDERLOG_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#E7E1D8] text-[#1C1917] shadow-2xs active:scale-95 transition"
+          >
+            <span>Wanderlog</span>
+            <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" />
+          </a>
         </div>
       </div>
 

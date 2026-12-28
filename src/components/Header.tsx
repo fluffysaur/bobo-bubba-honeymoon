@@ -1,3 +1,5 @@
+import { ArrowUpRight } from 'lucide-react';
+import { WANDERLOG_URL } from '../data/links';
 import type { TabId } from '../types/itinerary';
 
 interface HeaderProps {
@@ -32,29 +34,40 @@ export function Header({
           </span>
         </div>
 
-        <nav
-          aria-label="Primary navigation"
-          className="inline-flex items-center rounded-full bg-[#F3EFE8] p-1 border border-[#E7E1D8]/80"
-        >
-          {DESKTOP_TABS.map(tab => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => onSelectTab(tab.id)}
-                className={`px-5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
-                  isActive
-                    ? 'bg-white text-[#1C1917] shadow-xs'
-                    : 'text-[#57534E] hover:text-[#1C1917]'
-                }`}
-                style={isActive ? { color: accentColor } : undefined}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </nav>
+        <div className="flex items-center gap-3">
+          <nav
+            aria-label="Primary navigation"
+            className="inline-flex items-center rounded-full bg-[#F3EFE8] p-1 border border-[#E7E1D8]/80"
+          >
+            {DESKTOP_TABS.map(tab => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => onSelectTab(tab.id)}
+                  className={`px-5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+                    isActive
+                      ? 'bg-white text-[#1C1917] shadow-xs'
+                      : 'text-[#57534E] hover:text-[#1C1917]'
+                  }`}
+                  style={isActive ? { color: accentColor } : undefined}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </nav>
+          <a
+            href={WANDERLOG_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#E7E1D8] text-[#57534E] hover:text-[#1C1917] hover:bg-white transition"
+          >
+            <span>Wanderlog</span>
+            <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" />
+          </a>
+        </div>
       </div>
     </header>
   );

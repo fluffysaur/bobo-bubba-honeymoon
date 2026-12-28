@@ -41,13 +41,12 @@ export const FOOD: Partial<Record<number, FoodPick[]>> = {
     { meal: 'Dinner', name: 'Trattoria da Oscar', note: 'Octopus salad & spaghetti alle vongole. Book.', price: '~€25', mapQ: 'Trattoria da Oscar, Via Vittorio Emanuele 67, Monterosso al Mare' },
   ],
   5: [
-    { meal: 'Snack', name: 'Batti Batti Focacceria', note: 'Focaccia after the hike, end of Vernazza’s main street.', price: '€3–6', mapQ: 'Batti Batti Focacceria, Vernazza' },
     { meal: 'Aperitivo', name: 'Nessun Dorma', note: 'Open in season. Join the app queue before 17:00.', price: '€15–20', mapQ: 'Nessun Dorma, Manarola' },
     { meal: 'Dinner', name: 'Gastronomia San Martino', note: 'Chalkboard pastas back in Monterosso.', price: '€15–20', mapQ: 'Gastronomia San Martino, Via San Martino 3, Monterosso al Mare' },
   ],
   6: [
     { meal: 'Lunch', name: 'Hopfen & Co.', note: 'Knödel & house beer, 10 min from Bolzano station.', price: '€15–20', mapQ: 'Hopfen & Co, Piazza delle Erbe 17, Bolzano' },
-    { meal: 'Dinner', name: 'Winkelkeller', note: 'Goulash soup & cheese dumplings in Dobbiaco. Book.', price: '€25–35', mapQ: 'Restaurant Winkelkeller, Dobbiaco' },
+    { meal: 'Dinner', name: 'Hans Pizzeria', note: 'Pizza, homemade pasta or goulash in Dobbiaco. Book, it gets busy.', price: '€20–25', mapQ: 'Hans Pizzeria Restaurant, Via Pusteria 9, Dobbiaco' },
   ],
   7: [
     { meal: 'Lunch', name: 'Rifugio Locatelli', note: 'Knödel & strudel facing the Tre Cime, halfway round the loop.', price: '€15–20', mapQ: 'Rifugio Locatelli, Tre Cime' },
@@ -56,7 +55,7 @@ export const FOOD: Partial<Record<number, FoodPick[]>> = {
   8: [
     { meal: 'Lunch', name: 'Rifugio Vandelli', note: 'Simple hut pasta at the lake. Bring cash & your own water.', price: '€15–20', mapQ: 'Rifugio Vandelli, Lago di Sorapis' },
     { meal: 'Coffee', name: 'Pasticceria Lovat', note: 'Cake & hot chocolate on Corso Italia.', price: '€8–10', mapQ: 'Bar Pasticceria Lovat, Corso Italia 65, Cortina' },
-    { meal: 'Dinner', name: 'Hans Pizzeria', note: 'Pizza or goulash, an easy last Dobbiaco night.', price: '€20–25', mapQ: 'Hans Pizzeria Restaurant, Via Pusteria 9, Dobbiaco' },
+    { meal: 'Dinner', name: 'Schlosskeller', note: 'Grill & South Tyrolean dishes, an easy last Dobbiaco night.', price: '€20–30', mapQ: 'Schlosskeller, Dobbiaco' },
   ],
   9: [
     { meal: 'Lunch', name: 'Rifugio Averau', note: 'Casunziei with mountain herbs above Passo Giau. Book.', price: '€25–30', mapQ: 'Rifugio Averau, Cortina' },
@@ -64,7 +63,7 @@ export const FOOD: Partial<Record<number, FoodPick[]>> = {
     { meal: 'Dinner', name: 'Stua Catores', note: 'On-budget family inn: ravioli & dumplings.', price: '€25–30', mapQ: 'Stua Catores, Ortisei' },
   ],
   10: [
-    { meal: 'Lunch', name: 'Baita Sofie', note: 'Goulash & dumplings on the Seceda ridge.', price: '€20–25', mapQ: 'Baita Sofie, Seceda' },
+    { meal: 'Lunch', name: 'Malga Pieralongia', note: 'Speck & cheese plate and cake on the Seceda walk. Open Jun–Oct.', price: '€12–15', mapQ: 'Malga Pieralongia Alm, Seceda' },
     { meal: 'Snack', name: 'Zanser Schwaige', note: 'Speck, cheese & cake in Val di Funes.', price: '€10–15', mapQ: 'Zanser Schwaige, Val di Funes' },
     { meal: 'Dinner', name: 'Snetonstube', note: 'Spätzle & schnitzel in Ortisei. Book.', price: '€25–30', mapQ: 'Snetonstube, Ortisei' },
   ],
@@ -74,8 +73,7 @@ export const FOOD: Partial<Record<number, FoodPick[]>> = {
   ],
   12: [
     { meal: 'Aperitivo', name: 'Bar Il Molo', note: 'Sunset spritz on the water.', price: '€10–15', mapQ: 'Bar Il Molo, Via Riva Garibaldi 14, Varenna' },
-    { meal: 'Dinner', name: 'Varenna Caffè Bistrot', note: 'Pasta, cheese plates & tiramisu.', price: '€20–30', mapQ: 'Varenna Caffe Bistrot, Varenna' },
-    { meal: 'Dinner', name: 'Al Prato', note: 'Lake fish & risotto. Book; deposit may be asked.', price: '~€55', splurge: true, mapQ: 'Ristorante Al Prato, Varenna' },
+    { meal: 'Dinner', name: 'Al Prato', note: 'Lake fish & risotto. Book; deposit may be asked. On budget: pizza at Bar Il Molo.', price: '~€55', splurge: true, mapQ: 'Ristorante Al Prato, Varenna' },
   ],
   13: [
     { meal: 'Lunch', name: 'Trattoria San Giacomo', note: 'Ragù fettuccine up the Bellagio steps. Go early.', price: '€20–25', mapQ: 'Trattoria San Giacomo, Salita Serbelloni 45, Bellagio' },
@@ -96,7 +94,7 @@ export const FOOD: Partial<Record<number, FoodPick[]>> = {
   ],
   17: [
     { meal: 'Snack', name: 'Stefan von Allmen', note: 'Bakery for breakfast & trail picnics.', price: 'CHF 8–12', mapQ: 'Bäckerei Stefan von Allmen, Lauterbrunnen' },
-    { meal: 'Dinner', name: 'Hotel Oberland', note: 'Fondue CHF 27.50 pp or rösti. Book.', price: 'CHF 30–35', mapQ: 'Hotel Oberland, Lauterbrunnen' },
+    { meal: 'Dinner', name: 'Hotel Steinbock', note: 'Pizza or Swiss dishes by the station. Book by phone in summer.', price: 'CHF 25–35', mapQ: 'Hotel Restaurant Steinbock, Lauterbrunnen' },
   ],
   18: [
     { meal: 'Lunch', name: 'Eiger Guesthouse', note: 'Pizza or pasta opposite Mürren station.', price: 'CHF 20–30', mapQ: 'Eiger Guesthouse, Mürren' },
@@ -105,7 +103,7 @@ export const FOOD: Partial<Record<number, FoodPick[]>> = {
   19: [
     { meal: 'Lunch', name: 'Bistro Birg', note: 'Rösti & sausage at the mid-station on the way down.', price: 'CHF 20–28', mapQ: 'Bistro Birg, Schilthorn', when: { swap: 'schilthorn', value: true } },
     { meal: 'Lunch', name: 'Piz Gloria', note: 'Revolving summit restaurant.', price: 'CHF 35–50', splurge: true, mapQ: 'Piz Gloria, Schilthorn', when: { swap: 'schilthorn', value: true } },
-    { meal: 'Dinner', name: 'Hotel Oberland', note: 'Last Swiss fondue. Silberhorn’s pizzeria is shut Thursdays.', price: 'CHF 30–35', mapQ: 'Hotel Oberland, Lauterbrunnen' },
+    { meal: 'Dinner', name: 'Hotel Steinbock', note: 'Last Swiss dinner. Or Weidstübli for fondue, open Thursdays from 15:00.', price: 'CHF 25–35', mapQ: 'Hotel Restaurant Steinbock, Lauterbrunnen' },
   ],
   20: [
     { meal: 'Lunch', name: 'Marché', note: 'Self-service airside, after security.', price: 'CHF 15–25', mapQ: 'Marché Restaurant, Zurich Airport' },

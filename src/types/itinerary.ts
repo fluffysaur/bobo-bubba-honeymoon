@@ -165,6 +165,7 @@ export interface BudgetBreakdown {
   diningSgd: number;
   transportSgd: number;
   excursionsSgd: number;
+  souvenirsSgd: number;
   total: number;
 }
 

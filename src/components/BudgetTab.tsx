@@ -5,7 +5,7 @@ import type {
   HotelTier,
   SwissPassStrategy,
 } from '../types/itinerary';
-import { CHF_TO_SGD, EUR_TO_SGD } from '../lib/budget';
+import { BUDGET_TARGET_SGD, CHF_TO_SGD, EUR_TO_SGD } from '../lib/budget';
 import { BudgetChart, type BudgetChartCategory } from './BudgetChart';
 
 interface BudgetTabProps {
@@ -18,7 +18,7 @@ interface BudgetTabProps {
   onChangeSwissPass: (pass: SwissPassStrategy) => void;
 }
 
-const GOAL_AMOUNT = 15000;
+const GOAL_AMOUNT = BUDGET_TARGET_SGD;
 
 export function BudgetTab({
   hotelTier,
@@ -29,8 +29,15 @@ export function BudgetTab({
   onChangeDiningTier,
   onChangeSwissPass,
 }: BudgetTabProps) {
-  const { flightsSgd, hotelSgd, diningSgd, transportSgd, excursionsSgd, total } =
-    budget;
+  const {
+    flightsSgd,
+    hotelSgd,
+    diningSgd,
+    transportSgd,
+    excursionsSgd,
+    souvenirsSgd,
+    total,
+  } = budget;
 
   const diff = total - GOAL_AMOUNT;
   const badgeColor = diff <= 0 ? 'text-[#2E5442]' : 'text-[#9A6318]';
@@ -70,8 +77,22 @@ export function BudgetTab({
         val: excursionsSgd,
         color: '#3F6F58',
       },
+      {
+        label: 'Souvenirs & Gifts',
+        note: 'Set allowance for shopping and gifts',
+        val: souvenirsSgd,
+        color: '#C9A66B',
+      },
     ],
-    [hotelTier, flightsSgd, hotelSgd, transportSgd, diningSgd, excursionsSgd],
+    [
+      hotelTier,
+      flightsSgd,
+      hotelSgd,
+      transportSgd,
+      diningSgd,
+      excursionsSgd,
+      souvenirsSgd,
+    ],
   );
 
   return (

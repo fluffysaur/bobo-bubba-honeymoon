@@ -160,6 +160,9 @@ export const DINING_PER_DAY: Record<DiningTier, { eur: number; chf: number }> = 
 const ITALY_DAYS = 13;
 const SWISS_DAYS = 6.5;
 const HALF_BOARD_DINNER_EUR = 30;
+// Fixed allowance for souvenirs and gifts for family and friends.
+const SOUVENIRS_SGD = 500;
+export const BUDGET_TARGET_SGD = 16000;
 
 export function computeBudgetSgd({
   hotelTier,
@@ -213,8 +216,19 @@ export function computeBudgetSgd({
   const chSightChf = ((gornergrat ? 66 : 0) + summitChf + 19.5) * PAX;
   const excursionsSgd = Math.round(itSightEur * EUR_TO_SGD + chSightChf * CHF_TO_SGD);
 
-  const total = flightsSgd + hotelSgd + diningSgd + transportSgd + excursionsSgd;
-  return { flightsSgd, hotelSgd, diningSgd, transportSgd, excursionsSgd, total };
+  const souvenirsSgd = SOUVENIRS_SGD;
+
+  const total =
+    flightsSgd + hotelSgd + diningSgd + transportSgd + excursionsSgd + souvenirsSgd;
+  return {
+    flightsSgd,
+    hotelSgd,
+    diningSgd,
+    transportSgd,
+    excursionsSgd,
+    souvenirsSgd,
+    total,
+  };
 }
 
 export function computeSwissPassComparison(

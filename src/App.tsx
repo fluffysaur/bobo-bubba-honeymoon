@@ -44,18 +44,19 @@ export default function App() {
     openPop: false,
   });
   const [swaps, setSwaps] = useState<SwapOptions>({
-    bologna: false,
+    bologna: true,
     verona: false,
+    gornergrat: false,
     schilthorn: true,
   });
   const [excursions, setExcursions] = useState<ExcursionOptions>({
-    gornergrat: true,
+    gornergrat: false,
     schilthorn: true,
     jungfrau: false,
     lucerne: false,
   });
-  const [hotelTier, setHotelTier] = useState<HotelTier>('hero');
-  const [diningTier, setDiningTier] = useState<DiningTier>('hybrid');
+  const [hotelTier, setHotelTier] = useState<HotelTier>('standard');
+  const [diningTier, setDiningTier] = useState<DiningTier>('lean');
   const [swissPass, setSwissPass] = useState<SwissPassStrategy>('halffare');
   const [todos, setTodos] = useState<ChecklistItem[]>(() => loadChecklist());
   const [packing, setPacking] = useState<PackingItem[]>(() => loadPacking());
@@ -71,9 +72,17 @@ export default function App() {
         diningTier,
         swissPass,
         bolognaSwap: swaps.bologna,
+        gornergrat: swaps.gornergrat,
         schilthornSwap: swaps.schilthorn,
       }),
-    [hotelTier, diningTier, swissPass, swaps.bologna, swaps.schilthorn],
+    [
+      hotelTier,
+      diningTier,
+      swissPass,
+      swaps.bologna,
+      swaps.gornergrat,
+      swaps.schilthorn,
+    ],
   );
 
   function handleSelectTab(tab: TabId) {
@@ -93,10 +102,19 @@ export default function App() {
     }));
   }
 
+  function handleToggleGornergrat(checked: boolean) {
+    setSwaps(prev => ({ ...prev, gornergrat: checked }));
+    setExcursions(prev => ({ ...prev, gornergrat: checked }));
+  }
+
   function handleToggleExcursion(
     key: keyof ExcursionOptions,
     checked: boolean,
   ) {
+    if (key === 'gornergrat') {
+      handleToggleGornergrat(checked);
+      return;
+    }
     setExcursions(prev => ({ ...prev, [key]: checked }));
   }
 
@@ -256,6 +274,7 @@ export default function App() {
           onToggleVerona={checked =>
             setSwaps(prev => ({ ...prev, verona: checked }))
           }
+          onToggleGornergrat={handleToggleGornergrat}
           onToggleSchilthorn={handleToggleSchilthorn}
         />
 

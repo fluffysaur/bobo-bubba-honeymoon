@@ -5,6 +5,7 @@ import type {
   HotelTier,
   SwissPassStrategy,
 } from '../types/itinerary';
+import { BUDGET_TARGET_SGD, CHF_TO_SGD, EUR_TO_SGD } from '../lib/budget';
 import { BudgetChart, type BudgetChartCategory } from './BudgetChart';
 
 interface BudgetTabProps {
@@ -17,7 +18,7 @@ interface BudgetTabProps {
   onChangeSwissPass: (pass: SwissPassStrategy) => void;
 }
 
-const GOAL_AMOUNT = 15000;
+const GOAL_AMOUNT = BUDGET_TARGET_SGD;
 
 export function BudgetTab({
   hotelTier,
@@ -28,29 +29,70 @@ export function BudgetTab({
   onChangeDiningTier,
   onChangeSwissPass,
 }: BudgetTabProps) {
-  const { flightsSgd, hotelSgd, diningSgd, transportSgd, excursionsSgd, total } =
-    budget;
+  const {
+    flightsSgd,
+    hotelSgd,
+    diningSgd,
+    transportSgd,
+    excursionsSgd,
+    souvenirsSgd,
+    total,
+  } = budget;
 
   const diff = total - GOAL_AMOUNT;
   const badgeColor = diff <= 0 ? 'text-[#2E5442]' : 'text-[#9A6318]';
 
   const categories: BudgetChartCategory[] = useMemo(
     () => [
-      { label: 'Flights (SQ + CX)', val: flightsSgd, color: '#8A817C' },
-      { label: 'Accommodation (19N)', val: hotelSgd, color: '#1C1917' },
+      {
+        label: 'Flights (SQ + CX)',
+        note: 'SQ booked; CX at CHF 818 pp until paid',
+        val: flightsSgd,
+        color: '#8A817C',
+      },
+      {
+        label: 'Accommodation (19N)',
+        note:
+          hotelTier === 'splurge'
+            ? 'Spa Ortisei €500, lakefront Varenna €420 a night'
+            : '€160–240 Italy, CHF 145–240 Swiss a night',
+        val: hotelSgd,
+        color: '#1C1917',
+      },
       {
         label: 'Rail, Taxi, 6D Auto & Swiss Pass',
+        note: 'Car €770 incl. fuel; Täsch shuttles',
         val: transportSgd,
         color: '#3D5A80',
       },
-      { label: 'Dining & Cafes', val: diningSgd, color: '#B85D43' },
       {
-        label: 'Lifts, Sights, Winery & Boat',
+        label: 'Dining & Cafes',
+        note: 'Lunch, dinner & coffee; breakfast in room rate',
+        val: diningSgd,
+        color: '#B85D43',
+      },
+      {
+        label: 'Lifts, Sights & Ferry',
+        note: 'Colosseum, Accademia, lifts, Tre Cime toll',
         val: excursionsSgd,
         color: '#3F6F58',
       },
+      {
+        label: 'Souvenirs & Gifts',
+        note: 'Set allowance for shopping and gifts',
+        val: souvenirsSgd,
+        color: '#C9A66B',
+      },
     ],
-    [flightsSgd, hotelSgd, transportSgd, diningSgd, excursionsSgd],
+    [
+      hotelTier,
+      flightsSgd,
+      hotelSgd,
+      transportSgd,
+      diningSgd,
+      excursionsSgd,
+      souvenirsSgd,
+    ],
   );
 
   return (
@@ -82,8 +124,9 @@ export function BudgetTab({
           </div>
           <div className="text-xs text-[#8A817C] text-right">
             <div>Incl. S${flightsSgd.toLocaleString()} flights (SQ + CX)</div>
-            <div>€1 = S$1.50</div>
-            <div>CHF 1 = S$1.62</div>
+            <div>€1 = S${EUR_TO_SGD}</div>
+            <div>CHF 1 = S${CHF_TO_SGD}</div>
+            <div>July rates est. Dec 2026</div>
           </div>
         </div>
 
@@ -101,9 +144,8 @@ export function BudgetTab({
               onChange={e => onChangeHotelTier(e.target.value as HotelTier)}
               className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-[13px] font-medium text-[#1C1917]"
             >
-              <option value="midrange">Mid-Range (~S$215/N)</option>
-              <option value="hero">Hero Splurge (~S$247/N)</option>
-              <option value="boutique">All Boutique (~S$325/N)</option>
+              <option value="standard">Standard (~S$292/N)</option>
+              <option value="splurge">+ Spa &amp; Lakefront (~S$380/N)</option>
             </select>
           </div>
           <div>
@@ -119,9 +161,9 @@ export function BudgetTab({
               onChange={e => onChangeDiningTier(e.target.value as DiningTier)}
               className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-[13px] font-medium text-[#1C1917]"
             >
-              <option value="lean">Lean Hybrid (~S$30/d)</option>
-              <option value="hybrid">Italy + Swiss Hybrid (~S$38/d)</option>
-              <option value="splurge">Full Restaurants (~S$75/d)</option>
+              <option value="lean">Lean (€35 / CHF 45 pp/d)</option>
+              <option value="comfort">Comfort (€45 / CHF 60 pp/d)</option>
+              <option value="restaurants">Restaurants (€70 / CHF 90 pp/d)</option>
             </select>
           </div>
           <div>
@@ -160,8 +202,13 @@ export function BudgetTab({
                       className="w-2.5 h-2.5 rounded-full shrink-0"
                       style={{ background: category.color }}
                     />
-                    <span className="text-[#57534E] truncate">
-                      {category.label}
+                    <span className="min-w-0">
+                      <span className="block text-[#57534E] truncate">
+                        {category.label}
+                      </span>
+                      <span className="block text-[11px] text-[#8A817C] truncate">
+                        {category.note}
+                      </span>
                     </span>
                   </div>
                   <div className="font-semibold text-[#1C1917] shrink-0 ml-2">

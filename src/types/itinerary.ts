@@ -2,9 +2,9 @@ export type TabId = 'plan' | 'transit' | 'budget' | 'prep';
 
 export type RegionId = 'italy' | 'dolomites' | 'swiss';
 
-export type HotelTier = 'midrange' | 'hero' | 'boutique';
+export type HotelTier = 'standard' | 'splurge';
 
-export type DiningTier = 'lean' | 'hybrid' | 'splurge';
+export type DiningTier = 'lean' | 'comfort' | 'restaurants';
 
 export type SwissPassStrategy = 'halffare' | 'stp';
 
@@ -119,6 +119,8 @@ export interface ChecklistItem {
   id: string;
   text: string;
   done: boolean;
+  /** Target date to book by (ISO yyyy-mm-dd). */
+  bookBy?: string;
 }
 
 export type PackingOwner = 'shared' | 'bobo' | 'bubba';
@@ -146,6 +148,7 @@ export type PrepView = 'menu' | 'todo' | PackingOwner;
 export interface SwapOptions {
   bologna: boolean;
   verona: boolean;
+  gornergrat: boolean;
   schilthorn: boolean;
 }
 
@@ -162,6 +165,7 @@ export interface BudgetBreakdown {
   diningSgd: number;
   transportSgd: number;
   excursionsSgd: number;
+  souvenirsSgd: number;
   total: number;
 }
 

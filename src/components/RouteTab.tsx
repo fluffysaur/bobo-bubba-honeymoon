@@ -18,6 +18,7 @@ interface RouteTabProps {
   onSelectDay: (selection: DaySelection) => void;
   onToggleBologna: (checked: boolean) => void;
   onToggleVerona: (checked: boolean) => void;
+  onToggleGornergrat: (checked: boolean) => void;
   onToggleSchilthorn: (checked: boolean) => void;
 }
 
@@ -33,6 +34,7 @@ export function RouteTab({
   onSelectDay,
   onToggleBologna,
   onToggleVerona,
+  onToggleGornergrat,
   onToggleSchilthorn,
 }: RouteTabProps) {
   const [isDesktop, setIsDesktop] = useState(() =>
@@ -278,6 +280,7 @@ export function RouteTab({
             }}
             onToggleBologna={onToggleBologna}
             onToggleVerona={onToggleVerona}
+            onToggleGornergrat={onToggleGornergrat}
             onToggleSchilthorn={onToggleSchilthorn}
           />
         </div>

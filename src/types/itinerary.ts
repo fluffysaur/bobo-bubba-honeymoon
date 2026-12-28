@@ -1,8 +1,6 @@
-export type TabId = 'plan' | 'transit' | 'prep';
+export type TabId = 'plan' | 'transit' | 'budget' | 'prep';
 
 export type RegionId = 'italy' | 'dolomites' | 'swiss';
-
-export type PaxCount = 1 | 2;
 
 export type HotelTier = 'midrange' | 'hero' | 'boutique';
 
@@ -120,9 +118,30 @@ export interface TransportLeg {
 export interface ChecklistItem {
   id: string;
   text: string;
-  cat: string;
   done: boolean;
 }
+
+export type PackingOwner = 'shared' | 'bobo' | 'bubba';
+
+export type PackingCategory =
+  | 'clothes'
+  | 'alpine'
+  | 'swim'
+  | 'tech'
+  | 'docs'
+  | 'health';
+
+export interface PackingItem {
+  id: string;
+  name: string;
+  note?: string;
+  cat: PackingCategory;
+  owner: PackingOwner;
+  qty: number;
+  packed: boolean;
+}
+
+export type PrepView = 'menu' | 'todo' | PackingOwner;
 
 export interface SwapOptions {
   bologna: boolean;

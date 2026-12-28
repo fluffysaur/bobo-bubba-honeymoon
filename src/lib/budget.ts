@@ -6,22 +6,60 @@ import type {
   ExcursionOptions,
   HotelTier,
   PassComparison,
-  PaxCount,
   SwissPassStrategy,
 } from '../types/itinerary';
 
 export const CHECKLIST_STORAGE_KEY = 'it_ch_checklist_v5';
 export const EUR_TO_SGD = 1.5;
 export const CHF_TO_SGD = 1.62;
+const PAX = 2;
+
+interface StoredChecklistV2 {
+  version: 2;
+  items: ChecklistItem[];
+}
+
+function cloneDefaultChecklist(): ChecklistItem[] {
+  return CHECKLIST_DEFAULT.map(item => ({ ...item }));
+}
 
 export function loadChecklist(): ChecklistItem[] {
   try {
     const saved = localStorage.getItem(CHECKLIST_STORAGE_KEY);
-    if (saved) {
-      // Ticks come from storage, wording & new items come from the app.
-      const doneById = new Map(
-        (JSON.parse(saved) as ChecklistItem[]).map(item => [item.id, item.done]),
-      );
+    if (!saved) return cloneDefaultChecklist();
+
+    const parsed: unknown = JSON.parse(saved);
+
+    // New editable checklist format
+    if (
+      parsed &&
+      typeof parsed === 'object' &&
+      !Array.isArray(parsed) &&
+      (parsed as StoredChecklistV2).version === 2 &&
+      Array.isArray((parsed as StoredChecklistV2).items)
+    ) {
+      return (parsed as StoredChecklistV2).items
+        .filter(
+          (item): item is ChecklistItem =>
+            Boolean(item) &&
+            typeof item.id === 'string' &&
+            typeof item.text === 'string',
+        )
+        .map(item => ({
+          id: item.id,
+          text: item.text,
+          done: Boolean(item.done),
+        }));
+    }
+
+    // Legacy array format: preserve existing ticks onto current defaults (dropping migrated c8/c9).
+    if (Array.isArray(parsed)) {
+      const doneById = new Map<string, boolean>();
+      for (const entry of parsed) {
+        if (entry && typeof entry === 'object' && typeof entry.id === 'string') {
+          doneById.set(entry.id, Boolean(entry.done));
+        }
+      }
       return CHECKLIST_DEFAULT.map(item => ({
         ...item,
         done: doneById.get(item.id) ?? item.done,
@@ -30,19 +68,24 @@ export function loadChecklist(): ChecklistItem[] {
   } catch {
     // Ignore storage read/parse errors and fall back to defaults.
   }
-  return CHECKLIST_DEFAULT.map(item => ({ ...item }));
+  return cloneDefaultChecklist();
 }
 
-export function saveChecklist(items: ChecklistItem[]): void {
+export function saveChecklist(items: ChecklistItem[]): boolean {
   try {
-    localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(items));
+    const payload: StoredChecklistV2 = { version: 2, items };
+    localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(payload));
+    return true;
   } catch {
-    // Ignore storage write errors (e.g. private browsing quota).
+    return false;
   }
 }
 
+export function resetChecklist(): ChecklistItem[] {
+  return cloneDefaultChecklist();
+}
+
 export interface BudgetInputs {
-  pax: PaxCount;
   hotelTier: HotelTier;
   diningTier: DiningTier;
   swissPass: SwissPassStrategy;
@@ -51,7 +94,6 @@ export interface BudgetInputs {
 }
 
 export function computeBudgetSgd({
-  pax,
   hotelTier,
   diningTier,
   swissPass,
@@ -59,7 +101,7 @@ export function computeBudgetSgd({
   schilthornSwap,
 }: BudgetInputs): BudgetBreakdown {
   // SQ 366 SIN->FCO (S$620.60 pp, booked) + CX ZRH->HKG->SIN (CHF 817.75 pp, planned)
-  const flightsSgd = Math.round((620.6 + 817.75 * CHF_TO_SGD) * pax);
+  const flightsSgd = Math.round((620.6 + 817.75 * CHF_TO_SGD) * PAX);
   const hotelPerNightSgd: Record<HotelTier, number> = {
     midrange: 215,
     hero: 247,
@@ -71,11 +113,11 @@ export function computeBudgetSgd({
     hybrid: 38,
     splurge: 75,
   };
-  const diningSgd = Math.round(20 * diningPerDaySgd[diningTier] * pax);
-  const itRailSgd = (28 + 22 + 55 + 35 + 15 + 32.5) * pax * EUR_TO_SGD;
+  const diningSgd = Math.round(20 * diningPerDaySgd[diningTier] * PAX);
+  const itRailSgd = (28 + 22 + 55 + 35 + 15 + 32.5) * PAX * EUR_TO_SGD;
   const romeTaxiSgd = 55 * EUR_TO_SGD;
   const carSgd = 490 * EUR_TO_SGD;
-  const swissChf = swissPass === 'halffare' ? (150 + 144) * pax : (439 + 24) * pax;
+  const swissChf = swissPass === 'halffare' ? (150 + 144) * PAX : (439 + 24) * PAX;
   const transportSgd = Math.round(
     itRailSgd + romeTaxiSgd + carSgd + swissChf * CHF_TO_SGD,
   );
@@ -83,16 +125,15 @@ export function computeBudgetSgd({
   // Day 13 classic Lake Como wooden boat tour (+€95 pp).
   const tuscanyDayEur = bolognaSwap ? 25 : 100;
   const comoBoatEur = 95;
-  const itSightSgd = (180 + tuscanyDayEur + comoBoatEur) * pax * EUR_TO_SGD;
+  const itSightSgd = (180 + tuscanyDayEur + comoBoatEur) * PAX * EUR_TO_SGD;
   const jungfrauChf = schilthornSwap ? 54 : swissPass === 'halffare' ? 127.4 : 186.1;
-  const chSightChf = (66 + jungfrauChf) * pax;
+  const chSightChf = (66 + jungfrauChf) * PAX;
   const excursionsSgd = Math.round(itSightSgd + chSightChf * CHF_TO_SGD);
   const total = flightsSgd + hotelSgd + diningSgd + transportSgd + excursionsSgd;
   return { flightsSgd, hotelSgd, diningSgd, transportSgd, excursionsSgd, total };
 }
 
 export function computeSwissPassComparison(
-  pax: PaxCount,
   excursions: ExcursionOptions,
 ): PassComparison {
   const baseRailFull = 200;
@@ -110,9 +151,9 @@ export function computeSwissPassComparison(
   const stpPerPerson = 439 + stpMountain;
   const ptpPerPerson = baseRailFull + mountainFull;
 
-  const hfTotal = Math.round(hfPerPerson * pax);
-  const stpTotal = Math.round(stpPerPerson * pax);
-  const ptpTotal = Math.round(ptpPerPerson * pax);
+  const hfTotal = Math.round(hfPerPerson * PAX);
+  const stpTotal = Math.round(stpPerPerson * PAX);
+  const ptpTotal = Math.round(ptpPerPerson * PAX);
 
   const winner = hfTotal <= stpTotal ? 'Half Fare Card' : '8-Day Swiss Travel Pass';
   const savings = Math.abs(stpTotal - hfTotal);

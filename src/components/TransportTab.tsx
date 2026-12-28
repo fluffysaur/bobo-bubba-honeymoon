@@ -1,15 +1,15 @@
 import { Clock } from 'lucide-react';
 import { TRANSPORT_LEGS } from '../data/transport';
 import { CHF_TO_SGD, computeSwissPassComparison } from '../lib/budget';
-import type { ExcursionOptions, PaxCount } from '../types/itinerary';
+import type { ExcursionOptions } from '../types/itinerary';
 import { RouteLabel, TravelIcon } from './RouteLabel';
 
 interface TransportTabProps {
-  pax: PaxCount;
   excursions: ExcursionOptions;
-  onChangePax: (pax: PaxCount) => void;
   onToggleExcursion: (key: keyof ExcursionOptions, checked: boolean) => void;
 }
+
+const PAX = 2;
 
 const EXCURSION_ITEMS: Array<{
   key: keyof ExcursionOptions;
@@ -50,44 +50,23 @@ function formatLegCost(
 }
 
 export function TransportTab({
-  pax,
   excursions,
-  onChangePax,
   onToggleExcursion,
 }: TransportTabProps) {
   const { hfTotal, stpTotal, ptpTotal, winner, savings } =
-    computeSwissPassComparison(pax, excursions);
-  const paxLabel = pax === 1 ? '1 Adult' : '2 Adults';
+    computeSwissPassComparison(excursions);
+  const paxLabel = '2 Adults';
 
   return (
     <section className="max-w-4xl mx-auto px-5 pt-5 lg:px-0 lg:pt-0 space-y-8 anim-day-next">
-      {/* Header Row + 1P/2P Toggle */}
-      <div className="flex items-center justify-between gap-3">
-        <div>
-          <h2 className="font-serif-editorial text-[34px] leading-none text-[#1C1917]">
-            Transit &amp; Swiss Pass
-          </h2>
-          <p className="text-[13px] text-[#8A817C] mt-1.5">
-            Italy rail, 6-day Dolomites car, and SBB pass comparison
-          </p>
-        </div>
-
-        <div className="inline-flex rounded-full bg-[#F3EFE8] p-0.5 border border-[#E7E1D8] text-xs font-semibold shrink-0">
-          {([1, 2] as PaxCount[]).map(n => (
-            <button
-              key={n}
-              type="button"
-              onClick={() => onChangePax(n)}
-              className={`px-3.5 py-1.5 rounded-full transition cursor-pointer ${
-                pax === n
-                  ? 'bg-white text-[#1C1917] shadow-xs'
-                  : 'text-[#8A817C] hover:text-[#1C1917]'
-              }`}
-            >
-              {n}P
-            </button>
-          ))}
-        </div>
+      {/* Header Row */}
+      <div>
+        <h2 className="font-serif-editorial text-[34px] leading-none text-[#1C1917]">
+          Transit &amp; Swiss Pass
+        </h2>
+        <p className="text-[13px] text-[#8A817C] mt-1.5">
+          Italy rail, 6-day Dolomites car, and SBB pass comparison for 2 adults
+        </p>
       </div>
 
       {/* Swiss Pass Recommendation & Calculator */}
@@ -166,7 +145,7 @@ export function TransportTab({
 
         <div className="card-editorial divide-y divide-[#EFEAE2] overflow-hidden">
           {TRANSPORT_LEGS.map(leg => {
-            const mult = leg.isGroupCost ? 1 : pax;
+            const mult = leg.isGroupCost ? 1 : PAX;
             const costLabel = formatLegCost(leg.costEur, leg.costChf, mult);
             return (
               <div

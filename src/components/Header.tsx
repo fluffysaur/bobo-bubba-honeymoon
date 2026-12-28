@@ -9,6 +9,7 @@ interface HeaderProps {
 const DESKTOP_TABS: Array<{ id: TabId; label: string }> = [
   { id: 'plan', label: 'Trip' },
   { id: 'transit', label: 'Transit' },
+  { id: 'budget', label: 'Budget' },
   { id: 'prep', label: 'Prep' },
 ];
 

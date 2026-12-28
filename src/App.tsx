@@ -2,10 +2,19 @@ import { useMemo, useState } from 'react';
 import { BottomNav } from './components/BottomNav';
 import { BudgetTab } from './components/BudgetTab';
 import { Header } from './components/Header';
+import type { PackingOwnerChoice } from './components/PrepItemSheet';
+import { PrepTab } from './components/PrepTab';
 import { RouteTab } from './components/RouteTab';
 import { TransportTab } from './components/TransportTab';
 import { DAYS } from './data/days';
-import { computeBudgetSgd, loadChecklist, saveChecklist } from './lib/budget';
+import { PACKING_DEFAULT } from './data/packing';
+import {
+  computeBudgetSgd,
+  loadChecklist,
+  resetChecklist,
+  saveChecklist,
+} from './lib/budget';
+import { loadPacking, savePacking } from './lib/packing';
 import { getRegionTheme } from './lib/region';
 import type {
   ChecklistItem,
@@ -13,15 +22,22 @@ import type {
   DiningTier,
   ExcursionOptions,
   HotelTier,
-  PaxCount,
+  PackingCategory,
+  PackingItem,
+  PackingOwner,
+  PrepView,
   SwapOptions,
   SwissPassStrategy,
   TabId,
 } from './types/itinerary';
 
+function createId(prefix: string): string {
+  return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('plan');
-  const [pax, setPax] = useState<PaxCount>(2);
+  const [prepView, setPrepView] = useState<PrepView>('menu');
   const [selection, setSelection] = useState<DaySelection>({
     day: 1,
     shouldFly: false,
@@ -41,9 +57,9 @@ export default function App() {
   const [hotelTier, setHotelTier] = useState<HotelTier>('hero');
   const [diningTier, setDiningTier] = useState<DiningTier>('hybrid');
   const [swissPass, setSwissPass] = useState<SwissPassStrategy>('halffare');
-  const [checklist, setChecklist] = useState<ChecklistItem[]>(() =>
-    loadChecklist(),
-  );
+  const [todos, setTodos] = useState<ChecklistItem[]>(() => loadChecklist());
+  const [packing, setPacking] = useState<PackingItem[]>(() => loadPacking());
+  const [storageError, setStorageError] = useState(false);
 
   const currentDay = DAYS.find(d => d.day === selection.day) ?? DAYS[0];
   const regionTheme = getRegionTheme(currentDay.stopId);
@@ -51,15 +67,22 @@ export default function App() {
   const budget = useMemo(
     () =>
       computeBudgetSgd({
-        pax,
         hotelTier,
         diningTier,
         swissPass,
         bolognaSwap: swaps.bologna,
         schilthornSwap: swaps.schilthorn,
       }),
-    [pax, hotelTier, diningTier, swissPass, swaps.bologna, swaps.schilthorn],
+    [hotelTier, diningTier, swissPass, swaps.bologna, swaps.schilthorn],
   );
+
+  function handleSelectTab(tab: TabId) {
+    if (tab === 'prep' && activeTab === 'prep') {
+      setPrepView('menu');
+      return;
+    }
+    setActiveTab(tab);
+  }
 
   function handleToggleSchilthorn(checked: boolean) {
     setSwaps(prev => ({ ...prev, schilthorn: checked }));
@@ -77,14 +100,139 @@ export default function App() {
     setExcursions(prev => ({ ...prev, [key]: checked }));
   }
 
-  function handleToggleChecklistItem(id: string, done: boolean) {
-    setChecklist(prev => {
-      const next = prev.map(item =>
-        item.id === id ? { ...item, done } : item,
-      );
-      saveChecklist(next);
+  function persistTodos(updater: (prev: ChecklistItem[]) => ChecklistItem[]) {
+    setTodos(prev => {
+      const next = updater(prev);
+      const ok = saveChecklist(next);
+      if (!ok) setStorageError(true);
       return next;
     });
+  }
+
+  function persistPacking(updater: (prev: PackingItem[]) => PackingItem[]) {
+    setPacking(prev => {
+      const next = updater(prev);
+      const ok = savePacking(next);
+      if (!ok) setStorageError(true);
+      return next;
+    });
+  }
+
+  function handleToggleTodo(id: string, done: boolean) {
+    persistTodos(prev =>
+      prev.map(item => (item.id === id ? { ...item, done } : item)),
+    );
+  }
+
+  function handleSaveTodo(text: string, editId?: string) {
+    if (editId) {
+      persistTodos(prev =>
+        prev.map(item => (item.id === editId ? { ...item, text } : item)),
+      );
+    } else {
+      persistTodos(prev => [
+        ...prev,
+        { id: createId('c'), text, done: false },
+      ]);
+    }
+  }
+
+  function handleDeleteTodo(id: string) {
+    persistTodos(prev => prev.filter(item => item.id !== id));
+  }
+
+  function handleResetTodos() {
+    persistTodos(() => resetChecklist());
+  }
+
+  function handleTogglePacking(id: string, packed: boolean) {
+    persistPacking(prev =>
+      prev.map(item => (item.id === id ? { ...item, packed } : item)),
+    );
+  }
+
+  function handleSavePacking(
+    payload: {
+      name: string;
+      note?: string;
+      cat: PackingCategory;
+      owner: PackingOwnerChoice;
+      qty: number;
+    },
+    editId?: string,
+  ) {
+    if (editId) {
+      const targetOwner: PackingOwner =
+        payload.owner === 'both' ? 'shared' : payload.owner;
+      persistPacking(prev =>
+        prev.map(item =>
+          item.id === editId
+            ? {
+                ...item,
+                name: payload.name,
+                note: payload.note,
+                cat: payload.cat,
+                owner: targetOwner,
+                qty: payload.qty,
+              }
+            : item,
+        ),
+      );
+      return;
+    }
+
+    if (payload.owner === 'both') {
+      persistPacking(prev => [
+        ...prev,
+        {
+          id: createId('pbo'),
+          name: payload.name,
+          note: payload.note,
+          cat: payload.cat,
+          owner: 'bobo',
+          qty: payload.qty,
+          packed: false,
+        },
+        {
+          id: createId('pbu'),
+          name: payload.name,
+          note: payload.note,
+          cat: payload.cat,
+          owner: 'bubba',
+          qty: payload.qty,
+          packed: false,
+        },
+      ]);
+      return;
+    }
+
+    const owner: PackingOwner = payload.owner;
+    persistPacking(prev => [
+      ...prev,
+      {
+        id: createId('p'),
+        name: payload.name,
+        note: payload.note,
+        cat: payload.cat,
+        owner,
+        qty: payload.qty,
+        packed: false,
+      },
+    ]);
+  }
+
+  function handleDeletePacking(id: string) {
+    persistPacking(prev => prev.filter(item => item.id !== id));
+  }
+
+  function handleResetPackingOwner(owner: PackingOwner) {
+    const defaultsForOwner = PACKING_DEFAULT.filter(
+      item => item.owner === owner,
+    ).map(item => ({ ...item }));
+    persistPacking(prev => [
+      ...prev.filter(item => item.owner !== owner),
+      ...defaultsForOwner,
+    ]);
   }
 
   return (
@@ -92,7 +240,7 @@ export default function App() {
       <Header
         activeTab={activeTab}
         accentColor={regionTheme.accent}
-        onSelectTab={setActiveTab}
+        onSelectTab={handleSelectTab}
       />
 
       <main className="flex-1 w-full max-w-[1400px] mx-auto lg:px-6 lg:py-6 pb-24 lg:pb-10 overflow-x-clip">
@@ -113,26 +261,39 @@ export default function App() {
 
         {activeTab === 'transit' && (
           <TransportTab
-            pax={pax}
             excursions={excursions}
-            onChangePax={setPax}
             onToggleExcursion={handleToggleExcursion}
           />
         )}
 
-        {activeTab === 'prep' && (
+        {activeTab === 'budget' && (
           <BudgetTab
-            pax={pax}
             hotelTier={hotelTier}
             diningTier={diningTier}
             swissPass={swissPass}
             budget={budget}
-            checklist={checklist}
-            onChangePax={setPax}
             onChangeHotelTier={setHotelTier}
             onChangeDiningTier={setDiningTier}
             onChangeSwissPass={setSwissPass}
-            onToggleChecklistItem={handleToggleChecklistItem}
+          />
+        )}
+
+        {activeTab === 'prep' && (
+          <PrepTab
+            view={prepView}
+            onChangeView={setPrepView}
+            todos={todos}
+            packing={packing}
+            storageError={storageError}
+            onDismissStorageError={() => setStorageError(false)}
+            onToggleTodo={handleToggleTodo}
+            onSaveTodo={handleSaveTodo}
+            onDeleteTodo={handleDeleteTodo}
+            onResetTodos={handleResetTodos}
+            onTogglePacking={handleTogglePacking}
+            onSavePacking={handleSavePacking}
+            onDeletePacking={handleDeletePacking}
+            onResetPackingOwner={handleResetPackingOwner}
           />
         )}
       </main>
@@ -140,7 +301,7 @@ export default function App() {
       <BottomNav
         activeTab={activeTab}
         accentColor={regionTheme.accent}
-        onSelectTab={setActiveTab}
+        onSelectTab={handleSelectTab}
       />
     </div>
   );

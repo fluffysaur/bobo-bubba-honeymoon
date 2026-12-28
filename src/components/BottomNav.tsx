@@ -1,4 +1,4 @@
-import { CalendarDays, ListChecks, TrainFront } from 'lucide-react';
+import { CalendarDays, ListChecks, TrainFront, Wallet } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { TabId } from '../types/itinerary';
 
@@ -11,6 +11,7 @@ interface BottomNavProps {
 const MOBILE_TABS: Array<{ id: TabId; label: string; Icon: LucideIcon }> = [
   { id: 'plan', label: 'Trip', Icon: CalendarDays },
   { id: 'transit', label: 'Transit', Icon: TrainFront },
+  { id: 'budget', label: 'Budget', Icon: Wallet },
   { id: 'prep', label: 'Prep', Icon: ListChecks },
 ];
 
@@ -24,7 +25,7 @@ export function BottomNav({
       aria-label="Primary navigation"
       className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-t border-[#E7E1D8] pb-safe transform-gpu"
     >
-      <div className="grid grid-cols-3 h-[60px] max-w-md mx-auto px-4">
+      <div className="grid grid-cols-4 h-[60px] max-w-md mx-auto px-2">
         {MOBILE_TABS.map(tab => {
           const active = activeTab === tab.id;
           return (

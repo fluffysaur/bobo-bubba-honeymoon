@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -68,6 +68,87 @@ function isOverdue(iso: string): boolean {
   const [y, m, d] = iso.split('-').map(Number);
   const end = new Date(y, m - 1, d, 23, 59, 59);
   return end.getTime() < Date.now();
+}
+
+const SECTION_CLASS =
+  'max-w-3xl mx-auto px-5 pt-5 pb-20 lg:px-0 lg:pt-0 space-y-8 anim-day-next';
+const LABEL_CLASS =
+  'text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8A817C]';
+
+const MONTH_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  month: 'long',
+  year: 'numeric',
+});
+
+interface TodoGroup {
+  key: string;
+  label: string;
+  items: ChecklistItem[];
+}
+
+/** Group already-sorted items by book-by month; undated items go last. */
+function groupByMonth(items: ChecklistItem[]): TodoGroup[] {
+  const groups: TodoGroup[] = [];
+  for (const item of items) {
+    const key = item.bookBy ? item.bookBy.slice(0, 7) : 'anytime';
+    let group = groups.find(g => g.key === key);
+    if (!group) {
+      let label = 'Anytime';
+      if (item.bookBy) {
+        const [y, m] = item.bookBy.split('-').map(Number);
+        label = MONTH_FORMAT.format(new Date(y, m - 1, 1));
+      }
+      group = { key, label, items: [] };
+      groups.push(group);
+    }
+    group.items.push(item);
+  }
+  return groups;
+}
+
+function ProgressBar({ pct, color }: { pct: number; color: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="block h-[3px] w-full rounded-full bg-[#EFEAE2] overflow-hidden"
+    >
+      <span
+        className="block h-full rounded-full transition-all duration-300"
+        style={{ width: `${pct}%`, backgroundColor: color }}
+      />
+    </span>
+  );
+}
+
+function PageHeader({
+  title,
+  children,
+  onBack,
+}: {
+  title: string;
+  children: ReactNode;
+  onBack?: () => void;
+}) {
+  return (
+    <div className="space-y-3">
+      {onBack && (
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#8A817C] hover:text-[#1C1917] transition cursor-pointer"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          Prep
+        </button>
+      )}
+      <div>
+        <h2 className="font-serif-editorial text-[34px] leading-none text-[#1C1917]">
+          {title}
+        </h2>
+        <p className="fact-row text-[13px] text-[#8A817C] mt-1.5">{children}</p>
+      </div>
+    </div>
+  );
 }
 
 /** Dated items first by book-by date; undated (user-added) keep their order at the end. */
@@ -148,108 +229,83 @@ export function PrepTab({
     </div>
   ) : null;
 
-  // ── Landing Menu (M2a: Borderless Print Index + 2px Hairline Progress Dividers) ──
+  // ── Landing Menu ──
   if (view === 'menu') {
     const todoPct = calcPercent(todoDone, todos.length);
+    const nextTodo = sortedTodos.find(item => !item.done && item.bookBy);
+    const rowClass =
+      'w-full p-4 sm:p-5 flex items-center gap-4 text-left transition hover:bg-[#FAF8F5] cursor-pointer';
 
     return (
-      <section className="max-w-xl mx-auto px-5 pt-5 lg:px-0 lg:pt-2 space-y-8 anim-day-next">
-        <div>
-          <h2 className="font-serif-editorial text-[34px] leading-none text-[#1C1917]">
-            Prep
-          </h2>
-          <p className="fact-row text-[13px] text-[#8A817C] mt-2">
-            <span>11–30 Jul</span>
-            <span>20 days</span>
-          </p>
-        </div>
+      <section className={SECTION_CLASS}>
+        <PageHeader title="Prep">
+          <span>11–30 Jul</span>
+          <span>20 days</span>
+        </PageHeader>
 
         {storageBanner}
 
-        {/* BEFORE DEPARTURE */}
-        <div>
-          <div className="text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#8A817C] mb-1">
-            Before Departure
-          </div>
-
-          <button
-            type="button"
-            onClick={() => openView('todo')}
-            className="w-full relative py-4 flex items-center justify-between gap-3 text-left transition-opacity hover:opacity-75 cursor-pointer"
-          >
-            <div className="min-w-0">
-              <div className="font-serif-editorial text-[26px] leading-tight text-[#1C1917]">
-                To-Do
-              </div>
-              <div className="text-[12.5px] text-[#8A817C] mt-0.5">
-                Bookings, passes &amp; documents
-              </div>
-            </div>
-            <div className="flex items-center gap-1.5 shrink-0">
-              <span className="text-[13px] font-medium text-[#57534E] tabular-nums">
-                {todoDone}/{todos.length}
-              </span>
-              <ChevronRight
-                className="w-4 h-4 text-[#ABA39C]"
-                aria-hidden="true"
-              />
-            </div>
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#E7E1D8] overflow-hidden"
+        <div className="space-y-3">
+          <h3 className={LABEL_CLASS}>Before Departure</h3>
+          <div className="card-editorial overflow-hidden">
+            <button
+              type="button"
+              onClick={() => openView('todo')}
+              className={rowClass}
             >
-              <span
-                className="block h-full rounded-full transition-all duration-300"
-                style={{ width: `${todoPct}%`, backgroundColor: TODO_ACCENT }}
-              />
-            </span>
-          </button>
+              <div className="flex-1 min-w-0 space-y-2.5">
+                <div>
+                  <div className="text-[15px] font-semibold text-[#1C1917]">
+                    To-Do
+                  </div>
+                  <div className="text-[12.5px] text-[#8A817C] mt-0.5 truncate">
+                    {nextTodo?.bookBy
+                      ? `Next by ${formatBookBy(nextTodo.bookBy)}: ${nextTodo.text}`
+                      : 'Bookings, passes & documents'}
+                  </div>
+                </div>
+                <ProgressBar pct={todoPct} color={TODO_ACCENT} />
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="text-[13px] font-medium text-[#57534E] tabular-nums">
+                  {todoDone}/{todos.length}
+                </span>
+                <ChevronRight className="w-4 h-4 text-[#ABA39C]" aria-hidden="true" />
+              </div>
+            </button>
+          </div>
         </div>
 
-        {/* PACKING LISTS */}
-        <div>
-          <div className="text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#8A817C] mb-1">
-            Packing Lists
-          </div>
-
-          <div>
+        <div className="space-y-3">
+          <h3 className={LABEL_CLASS}>Packing Lists</h3>
+          <div className="card-editorial divide-y divide-[#EFEAE2] overflow-hidden">
             {PACKING_OWNERS.map(owner => {
               const meta = PACKING_OWNER_META[owner];
               const { done, total } = packingStats[owner];
-              const pct = calcPercent(done, total);
               return (
                 <button
                   key={owner}
                   type="button"
                   onClick={() => openView(owner)}
-                  className="w-full relative py-4 flex items-center justify-between gap-3 text-left transition-opacity hover:opacity-75 cursor-pointer"
+                  className={rowClass}
                 >
-                  <div className="min-w-0">
-                    <div className="font-serif-editorial text-[26px] leading-tight text-[#1C1917]">
-                      {meta.title}
+                  <div className="flex-1 min-w-0 space-y-2.5">
+                    <div>
+                      <div className="text-[15px] font-semibold text-[#1C1917]">
+                        {meta.title}
+                      </div>
+                      <div className="text-[12.5px] text-[#8A817C] mt-0.5 truncate">
+                        {meta.subtitle}
+                      </div>
                     </div>
-                    <div className="text-[12.5px] text-[#8A817C] mt-0.5">
-                      {meta.subtitle}
-                    </div>
+                    <ProgressBar pct={calcPercent(done, total)} color={meta.accent} />
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     <span className="text-[13px] font-medium text-[#57534E] tabular-nums">
                       {done}/{total}
                     </span>
-                    <ChevronRight
-                      className="w-4 h-4 text-[#ABA39C]"
-                      aria-hidden="true"
-                    />
+                    <ChevronRight className="w-4 h-4 text-[#ABA39C]" aria-hidden="true" />
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#E7E1D8] overflow-hidden"
-                  >
-                    <span
-                      className="block h-full rounded-full transition-all duration-300"
-                      style={{ width: `${pct}%`, backgroundColor: meta.accent }}
-                    />
-                  </span>
                 </button>
               );
             })}
@@ -262,40 +318,24 @@ export function PrepTab({
   // ── Drilled-In To-Do List ──
   if (view === 'todo') {
     const todoPct = calcPercent(todoDone, todos.length);
+    const todoGroups = groupByMonth(sortedTodos);
 
     return (
-      <section className="max-w-xl mx-auto px-5 pt-4 pb-20 lg:px-0 lg:pt-2 space-y-6 anim-day-next">
-        <div className="space-y-3">
-          <button
-            type="button"
-            onClick={() => openView('menu')}
-            className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#8A817C] hover:text-[#1C1917] transition cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            Prep
-          </button>
-
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 className="font-serif-editorial text-[34px] leading-none text-[#1C1917]">
-              To-Do
-            </h2>
-            <span className="text-[12.5px] text-[#8A817C] tabular-nums">
+      <section className={SECTION_CLASS}>
+        <div className="space-y-4">
+          <PageHeader title="To-Do" onBack={() => openView('menu')}>
+            <span className="tabular-nums">
               {todoDone} of {todos.length} done
             </span>
-          </div>
-
-          <div className="h-[2px] w-full rounded-full bg-[#E7E1D8] overflow-hidden">
-            <div
-              className="h-full rounded-full transition-all duration-300"
-              style={{ width: `${todoPct}%`, backgroundColor: TODO_ACCENT }}
-            />
-          </div>
+            <span>Earliest first</span>
+          </PageHeader>
+          <ProgressBar pct={todoPct} color={TODO_ACCENT} />
         </div>
 
         {storageBanner}
 
         {todos.length === 0 ? (
-          <div className="py-12 px-4 text-center space-y-4">
+          <div className="card-editorial py-12 px-4 text-center space-y-4">
             <div className="space-y-1">
               <p className="font-serif-editorial text-[24px] text-[#1C1917]">
                 No tasks left
@@ -322,61 +362,73 @@ export function PrepTab({
             </div>
           </div>
         ) : (
-          <div className="divide-y divide-[#F1ECE4]">
-            {sortedTodos.map(item => (
-              <div
-                key={item.id}
-                className="py-3 flex items-start gap-3"
-              >
-                <button
-                  type="button"
-                  role="checkbox"
-                  aria-checked={item.done}
-                  aria-label={`Mark "${item.text}" as ${item.done ? 'not done' : 'done'}`}
-                  onClick={() => onToggleTodo(item.id, !item.done)}
-                  className="mt-0.5 w-[19px] h-[19px] rounded-full border-[1.5px] flex items-center justify-center shrink-0 transition cursor-pointer"
-                  style={
-                    item.done
-                      ? {
-                          backgroundColor: TODO_ACCENT,
-                          borderColor: TODO_ACCENT,
-                          color: '#FFFFFF',
-                        }
-                      : {
-                          borderColor: '#CCC4B9',
-                          backgroundColor: 'transparent',
-                        }
-                  }
-                >
-                  {item.done && <Check className="w-3 h-3" strokeWidth={2.8} />}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setSheet({ kind: 'todo-edit', item })}
-                  className="flex-1 min-w-0 text-left cursor-pointer group"
-                >
-                  <span
-                    className={`block text-[14px] leading-[1.4] break-words transition ${
-                      item.done
-                        ? 'line-through text-[#ABA39C]'
-                        : 'text-[#1C1917] group-hover:text-[#57534E]'
-                    }`}
-                  >
-                    {item.text}
+          <div className="space-y-7">
+            {todoGroups.map(group => (
+              <div key={group.key} className="space-y-3">
+                <h3 className={`fact-row ${LABEL_CLASS}`}>
+                  <span>{group.label}</span>
+                  <span className="tabular-nums">
+                    {group.items.filter(item => item.done).length}/{group.items.length}
                   </span>
-                  {item.bookBy && (
-                    <span
-                      className={`block text-[12px] mt-0.5 tabular-nums ${
-                        !item.done && isOverdue(item.bookBy)
-                          ? 'text-[#9A6318]'
-                          : 'text-[#8A817C]'
-                      }`}
+                </h3>
+                <div className="card-editorial divide-y divide-[#EFEAE2] overflow-hidden">
+                  {group.items.map(item => (
+                    <div
+                      key={item.id}
+                      className="px-4 py-3.5 sm:px-5 flex items-start gap-3"
                     >
-                      Book by {formatBookBy(item.bookBy)}
-                    </span>
-                  )}
-                </button>
+                      <button
+                        type="button"
+                        role="checkbox"
+                        aria-checked={item.done}
+                        aria-label={`Mark "${item.text}" as ${item.done ? 'not done' : 'done'}`}
+                        onClick={() => onToggleTodo(item.id, !item.done)}
+                        className="mt-0.5 w-[19px] h-[19px] rounded-full border-[1.5px] flex items-center justify-center shrink-0 transition cursor-pointer"
+                        style={
+                          item.done
+                            ? {
+                                backgroundColor: TODO_ACCENT,
+                                borderColor: TODO_ACCENT,
+                                color: '#FFFFFF',
+                              }
+                            : {
+                                borderColor: '#CCC4B9',
+                                backgroundColor: 'transparent',
+                              }
+                        }
+                      >
+                        {item.done && <Check className="w-3 h-3" strokeWidth={2.8} />}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setSheet({ kind: 'todo-edit', item })}
+                        className="flex-1 min-w-0 text-left cursor-pointer group"
+                      >
+                        <span
+                          className={`block text-[14px] leading-[1.4] break-words transition ${
+                            item.done
+                              ? 'line-through text-[#ABA39C]'
+                              : 'text-[#1C1917] group-hover:text-[#57534E]'
+                          }`}
+                        >
+                          {item.text}
+                        </span>
+                        {item.bookBy && (
+                          <span
+                            className={`block text-[12px] mt-0.5 tabular-nums ${
+                              !item.done && isOverdue(item.bookBy)
+                                ? 'text-[#9A6318]'
+                                : 'text-[#8A817C]'
+                            }`}
+                          >
+                            Book by {formatBookBy(item.bookBy)}
+                          </span>
+                        )}
+                      </button>
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
@@ -459,38 +511,21 @@ export function PrepTab({
   }).filter(group => group.items.length > 0);
 
   return (
-    <section className="max-w-xl mx-auto px-5 pt-4 pb-20 lg:px-0 lg:pt-2 space-y-6 anim-day-next">
-      <div className="space-y-3">
-        <button
-          type="button"
-          onClick={() => openView('menu')}
-          className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#8A817C] hover:text-[#1C1917] transition cursor-pointer"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-          Prep
-        </button>
-
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 className="font-serif-editorial text-[34px] leading-none text-[#1C1917]">
-            {meta.title}
-          </h2>
-          <span className="text-[12.5px] text-[#8A817C] tabular-nums">
+    <section className={SECTION_CLASS}>
+      <div className="space-y-4">
+        <PageHeader title={meta.title} onBack={() => openView('menu')}>
+          <span className="tabular-nums">
             {packedCount} of {ownerItems.length} packed
           </span>
-        </div>
-
-        <div className="h-[2px] w-full rounded-full bg-[#E7E1D8] overflow-hidden">
-          <div
-            className="h-full rounded-full transition-all duration-300"
-            style={{ width: `${packedPct}%`, backgroundColor: meta.accent }}
-          />
-        </div>
+          <span>{groupedCategories.length} categories</span>
+        </PageHeader>
+        <ProgressBar pct={packedPct} color={meta.accent} />
       </div>
 
       {storageBanner}
 
       {ownerItems.length === 0 ? (
-        <div className="py-12 px-4 text-center space-y-4">
+        <div className="card-editorial py-12 px-4 text-center space-y-4">
           <div className="space-y-1">
             <p className="font-serif-editorial text-[24px] text-[#1C1917]">
               {meta.title} list is empty
@@ -521,21 +556,19 @@ export function PrepTab({
       ) : (
         <div className="space-y-7">
           {groupedCategories.map(group => (
-            <div key={group.id}>
-              <div className="flex items-baseline justify-between gap-2 mb-1.5">
-                <h3 className="text-[10.5px] font-bold uppercase tracking-[0.09em] text-[#8A817C]">
-                  {group.label}
-                </h3>
-                <span className="text-[11px] font-medium text-[#ABA39C] tabular-nums">
+            <div key={group.id} className="space-y-3">
+              <h3 className={`fact-row ${LABEL_CLASS}`}>
+                <span>{group.label}</span>
+                <span className="tabular-nums">
                   {group.packed}/{group.items.length}
                 </span>
-              </div>
+              </h3>
 
-              <div className="divide-y divide-[#F1ECE4]">
+              <div className="card-editorial divide-y divide-[#EFEAE2] overflow-hidden">
                 {group.items.map(item => (
                   <div
                     key={item.id}
-                    className="py-2.5 flex items-start gap-3"
+                    className="px-4 py-3 sm:px-5 flex items-start gap-3"
                   >
                     <button
                       type="button"

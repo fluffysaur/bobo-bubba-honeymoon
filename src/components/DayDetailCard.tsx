@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Lightbulb } from 'lucide-react';
 import { getRegionTheme } from '../lib/region';
 import type { DayPlan, Stop, SwapOptions } from '../types/itinerary';
 import { DayTimeline } from './DayTimeline';
+import { FoodPicks } from './FoodPicks';
 import { NightsBadge } from './RouteLabel';
 
 interface DayDetailCardProps {
@@ -141,6 +142,8 @@ export function DayDetailCard({
       )}
 
       <DayTimeline day={day} fallbackImg={activeStop.img} theme={theme} />
+
+      <FoodPicks day={day.day} swaps={swaps} theme={theme} />
 
       <div className="rounded-[16px] bg-[#F3EFE8] px-4 py-3.5 flex items-start gap-2.5 text-[13px] leading-relaxed text-[#57534E]">
         <Lightbulb aria-hidden="true" className="w-4 h-4 shrink-0 mt-0.5" style={{ color: theme.accent }} />

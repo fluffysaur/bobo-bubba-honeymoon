@@ -1,7 +1,6 @@
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { DAYS } from '../data/days';
-import { STOPS } from '../data/stops';
+import { useItinerary } from '../lib/itineraryData';
 import { getRegionTheme, REGION_THEMES } from '../lib/region';
 import type { DayPlan } from '../types/itinerary';
 
@@ -16,6 +15,7 @@ const POSITION =
 
 /** Mobile day stepper above the tab bar; its middle opens a grid of every day. */
 export function DayPill({ day, isActive, onPickDay }: DayPillProps) {
+  const { days: DAYS, stops: STOPS } = useItinerary();
   const [isOpen, setIsOpen] = useState(false);
   const [isTucked, setIsTucked] = useState(false);
   const toggleRef = useRef<HTMLButtonElement | null>(null);

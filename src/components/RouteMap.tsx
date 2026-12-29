@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { DAYS } from '../data/days';
-import { DAY_TRIPS, ROUTE_SEGMENTS, STOPS } from '../data/stops';
+import { DAY_TRIPS, ROUTE_SEGMENTS } from '../data/stops';
+import { useItinerary } from '../lib/itineraryData';
 import { formatNights, gmapsUrl } from '../lib/itinerary';
 import { createOsrmQueue, fetchRoadGeometry } from '../lib/osrm';
 import { getRegionTheme } from '../lib/region';
@@ -31,7 +31,7 @@ interface SegmentEntry {
   seg: RouteSegment;
 }
 
-function getSegmentPoints(seg: RouteSegment): LatLngTuple[] {
+function getSegmentPoints(seg: RouteSegment, STOPS: Stop[]): LatLngTuple[] {
   const fromStop = STOPS.find(s => s.id === seg.from);
   const toStop = STOPS.find(s => s.id === seg.to);
   if (!fromStop || !toStop) return [];
@@ -58,6 +58,7 @@ export function RouteMap({
   onSelectDay,
   onSwitchToPlan,
 }: RouteMapProps) {
+  const { stops: STOPS, days: DAYS } = useItinerary();
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markersByIdRef = useRef<Record<string, L.Marker>>({});
@@ -100,7 +101,7 @@ export function RouteMap({
 
     const segmentLines: Record<string, SegmentEntry> = {};
     ROUTE_SEGMENTS.forEach(seg => {
-      const pts = getSegmentPoints(seg);
+      const pts = getSegmentPoints(seg, STOPS);
       if (pts.length < 2) return;
       const line = L.polyline(pts, {
         color: seg.color,
@@ -287,7 +288,7 @@ export function RouteMap({
       const seg = ROUTE_SEGMENTS.find(r => r.to === dayObj.legTo);
       if (seg) {
         const entry = segmentLinesRef.current[`${seg.to}_${seg.from}`];
-        const pts = entry ? entry.pts : getSegmentPoints(seg);
+        const pts = entry ? entry.pts : getSegmentPoints(seg, STOPS);
         if (pts.length >= 2) {
           highlightLineRef.current = L.polyline(pts, {
             color: '#1C1917',

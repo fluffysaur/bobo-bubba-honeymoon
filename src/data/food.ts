@@ -1,4 +1,4 @@
-import type { SwapOptions } from '../types/itinerary';
+import type { SwapCondition, SwapOptions } from '../types/itinerary';
 
 export type MealKind = 'Lunch' | 'Dinner' | 'Snack' | 'Coffee' | 'Aperitivo' | 'Gelato';
 
@@ -14,11 +14,13 @@ export interface FoodPick {
   /** Google Maps search text. */
   mapQ: string;
   /** Show only when a day's plan choice matches. */
-  when?: { swap: keyof SwapOptions; value: boolean };
+  when?: SwapCondition;
 }
 
+export type FoodByDay = Partial<Record<number, FoodPick[]>>;
+
 // Hours checked Dec 2026 on each place's own site or its tourism-board listing.
-export const FOOD: Partial<Record<number, FoodPick[]>> = {
+export const FOOD: FoodByDay = {
   1: [
     { meal: 'Lunch', name: 'Pane & Salame', note: 'Mortadella panino or a salumi board, 3 min from Trevi. Open daily.', price: '€10–15', mapQ: 'Pane e Salame, Via di Santa Maria in Via 19, Rome' },
     { meal: 'Dinner', name: 'I Vascellari', note: 'Carbonara & fried artichokes in Trastevere. Book; closed Mondays.', price: '€20–28', mapQ: 'I Vascellari, Via dei Vascellari 21, Rome' },
@@ -110,6 +112,6 @@ export const FOOD: Partial<Record<number, FoodPick[]>> = {
   ],
 };
 
-export function getFoodPicks(day: number, swaps: SwapOptions): FoodPick[] {
-  return (FOOD[day] ?? []).filter(pick => !pick.when || swaps[pick.when.swap] === pick.when.value);
+export function getFoodPicks(day: number, swaps: SwapOptions, food: FoodByDay = FOOD): FoodPick[] {
+  return (food[day] ?? []).filter(pick => !pick.when || swaps[pick.when.swap] === pick.when.value);
 }

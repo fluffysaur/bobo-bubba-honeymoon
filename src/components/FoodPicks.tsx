@@ -1,6 +1,7 @@
 import { ArrowUpRight, UtensilsCrossed } from 'lucide-react';
 import { getFoodPicks } from '../data/food';
 import { gmapsUrl } from '../lib/itinerary';
+import { useItinerary } from '../lib/itineraryData';
 import type { RegionTheme } from '../lib/region';
 import type { SwapOptions } from '../types/itinerary';
 
@@ -11,7 +12,8 @@ interface FoodPicksProps {
 }
 
 export function FoodPicks({ day, swaps, theme }: FoodPicksProps) {
-  const picks = getFoodPicks(day, swaps);
+  const { food } = useItinerary();
+  const picks = getFoodPicks(day, swaps, food);
   if (picks.length === 0) return null;
 
   return (

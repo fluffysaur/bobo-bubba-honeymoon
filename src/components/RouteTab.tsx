@@ -1,10 +1,9 @@
 import { ArrowUpRight, ChevronDown, Map as MapIcon } from 'lucide-react';
 import { WANDERLOG_URL } from '../data/links';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { DAYS } from '../data/days';
-import { STOPS } from '../data/stops';
 import { useDaySwipe } from '../hooks/useDaySwipe';
 import { formatNights, getEffectiveDay } from '../lib/itinerary';
+import { useItinerary } from '../lib/itineraryData';
 import { getRegionTheme } from '../lib/region';
 import type { DayPlan, DaySelection, Stop, SwapOptions, TabId } from '../types/itinerary';
 import { DayDetailCard } from './DayDetailCard';
@@ -64,15 +63,23 @@ export function RouteTab({
     }
   }, [selection.day]);
 
+  const { stops: STOPS, days: DAYS, dayAlts } = useItinerary();
+
   const stopGroups = useMemo<StopGroup[]>(() => {
     return STOPS.map(stop => ({
       stop,
       days: DAYS.filter(d => d.stopId === stop.id),
     })).filter(group => group.days.length > 0);
-  }, []);
+  }, [STOPS, DAYS]);
+
+  // Remount the map only when what it draws at mount changes.
+  const mapKey = useMemo(
+    () => STOPS.map(s => [s.id, s.num, s.lat, s.lng, s.name, s.dates, s.nights, s.tag, s.mapQ].join(':')).join('|'),
+    [STOPS],
+  );
 
   const rawCurrent = DAYS.find(d => d.day === selection.day) ?? DAYS[0];
-  const current = getEffectiveDay(rawCurrent, swaps);
+  const current = getEffectiveDay(rawCurrent, swaps, dayAlts);
   const activeStop = STOPS.find(s => s.id === current.stopId) ?? STOPS[0];
   const regionTheme = getRegionTheme(current.stopId);
 
@@ -104,7 +111,7 @@ export function RouteTab({
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeTab, selection.day, onSelectDay]);
+  }, [activeTab, selection.day, onSelectDay, DAYS.length]);
 
   function handlePickDay(dayNum: number) {
     onSelectDay({ day: dayNum, shouldFly: true, openPop: true });
@@ -340,6 +347,7 @@ export function RouteTab({
 
             <div className="flex-1 min-h-0 lg:flex-none rounded-[18px] overflow-hidden lg:overflow-visible">
               <RouteMap
+                key={mapKey}
                 selection={selection}
                 activeStop={activeStop}
                 currentDay={current}

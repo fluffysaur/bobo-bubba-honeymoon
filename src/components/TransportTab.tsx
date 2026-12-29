@@ -1,6 +1,6 @@
 import { Clock } from 'lucide-react';
-import { TRANSPORT_LEGS } from '../data/transport';
 import { CHF_TO_SGD, computeSwissPassComparison } from '../lib/budget';
+import { useItinerary } from '../lib/itineraryData';
 import type { ExcursionOptions } from '../types/itinerary';
 import { RouteLabel, TravelIcon } from './RouteLabel';
 
@@ -53,6 +53,7 @@ export function TransportTab({
   excursions,
   onToggleExcursion,
 }: TransportTabProps) {
+  const { transport: TRANSPORT_LEGS } = useItinerary();
   const { hfTotal, stpTotal, ptpTotal, winner, savings } =
     computeSwissPassComparison(excursions);
   const paxLabel = '2 Adults';

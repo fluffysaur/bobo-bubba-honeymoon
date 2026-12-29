@@ -102,6 +102,23 @@ export interface DayPlan {
   tip: string;
 }
 
+/** Which plan toggle turns an alternative day or food pick on. */
+export interface SwapCondition {
+  swap: keyof SwapOptions;
+  value: boolean;
+}
+
+/** An alternative version of a day, shown when its toggle matches. Slots left out keep the main day's items. */
+export interface DayAlt {
+  day: number;
+  when: SwapCondition;
+  title: string;
+  tip: string;
+  morning?: TimelineItem[];
+  afternoon?: TimelineItem[];
+  evening?: TimelineItem[];
+}
+
 export interface TransportLeg {
   day: string;
   /** Places in travel order, or a single name for a loop. */

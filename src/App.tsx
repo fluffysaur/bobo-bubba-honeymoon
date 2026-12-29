@@ -6,7 +6,6 @@ import type { PackingOwnerChoice } from './components/PrepItemSheet';
 import { PrepTab } from './components/PrepTab';
 import { RouteTab } from './components/RouteTab';
 import { TransportTab } from './components/TransportTab';
-import { DAYS } from './data/days';
 import { PACKING_DEFAULT } from './data/packing';
 import {
   computeBudgetSgd,
@@ -14,6 +13,7 @@ import {
   resetChecklist,
   saveChecklist,
 } from './lib/budget';
+import { useItinerary } from './lib/itineraryData';
 import { loadPacking, savePacking } from './lib/packing';
 import { getRegionTheme } from './lib/region';
 import type {
@@ -62,7 +62,8 @@ export default function App() {
   const [packing, setPacking] = useState<PackingItem[]>(() => loadPacking());
   const [storageError, setStorageError] = useState(false);
 
-  const currentDay = DAYS.find(d => d.day === selection.day) ?? DAYS[0];
+  const { days } = useItinerary();
+  const currentDay = days.find(d => d.day === selection.day) ?? days[0];
   const regionTheme = getRegionTheme(currentDay.stopId);
 
   const budget = useMemo(
